@@ -1,0 +1,30 @@
+rule:
+  meta:
+    name: detect PEB being debugged
+    namespace: anti-analysis/anti-debugging/debugger-detection
+    authors:
+      - wonzt
+    scopes:
+      static: basic block
+      dynamic: unsupported
+    att&ck:
+      - Defense Evasion::Debugger Evasion [T1622]
+    mbc:
+      - Anti-Behavioral Analysis::Debugger Detection::Process Environment Block BeingDebugged [B0001.035]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winternl/ns-winternl-peb
+      - https://www.geoffchappell.com/studies/windows/win32/ntdll/structs/peb/index.htm
+    examples:
+      - Practical Malware Analysis Lab 16-01.exe_:0x403530
+  features:
+    - and:
+      # fs:[0x30] (i386) / gs:[0x60] (amd64) PEB pointer load, the same
+      # characteristic that lib/peb-access.yml builds on
+      - characteristic: peb access
+      # PEB.BeingDebugged is the byte at PEB+2; the offset alone matches any
+      # structure access at +2, so it only means something next to the PEB load
+      - offset: 2 = PEB.BeingDebugged
+      # the loaded flag is tested right after it is read
+      - or:
+        - mnemonic: cmp
+        - mnemonic: test
