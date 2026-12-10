@@ -1,0 +1,32 @@
+rule:
+  meta:
+    name: detect rdtsc timing antidebug
+    namespace: anti-analysis/anti-debugging/debugger-detection
+    authors:
+      - wonzt
+    scopes:
+      static: function
+      dynamic: unsupported
+    att&ck:
+      - Defense Evasion::Virtualization/Sandbox Evasion::Time Based Evasion [T1497.003]
+    mbc:
+      - Anti-Behavioral Analysis::Debugger Detection::Anti-debugging Instructions [B0001.034]
+    references:
+      - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiDebug/RDTSC.cpp
+      - https://www.geoffchappell.com/studies/windows/km/cpu/rdtsc.htm
+    examples:
+      - Practical Malware Analysis Lab 16-03.exe_:0x401300
+  features:
+    - and:
+      # a single rdtsc is common (profiling, seeding); the timing check reads
+      # the counter twice and subtracts the two values to build a delta
+      - count(mnemonic(rdtsc)): 2 or more
+      - mnemonic: sub = compute the rdtsc delta
+      - mnemonic: cmp = compare the delta against a timing threshold
+      # benign code that builds a 64-bit TSC reads the counter twice as well,
+      # but it does not put an interrupt or a serializing instruction in the
+      # timed window: those are used to make the debugger's overhead visible
+      - or:
+        - mnemonic: cpuid = serialize the timed region
+        - mnemonic: int3 = raise a breakpoint inside the timed region
+        - mnemonic: int = raise an interrupt inside the timed region
