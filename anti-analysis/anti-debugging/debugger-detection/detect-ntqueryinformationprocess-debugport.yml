@@ -1,0 +1,29 @@
+rule:
+  meta:
+    name: detect NtQueryInformationProcess debugport
+    namespace: anti-analysis/anti-debugging/debugger-detection
+    authors:
+      - wonzt
+    scopes:
+      static: basic block
+      dynamic: unsupported
+    att&ck:
+      - Defense Evasion::Debugger Evasion [T1622]
+    mbc:
+      - Anti-Behavioral Analysis::Debugger Detection::NtQueryInformationProcess [B0001.012]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess
+      - https://unprotect.it/technique/ntqueryinformationprocess/
+    examples:
+      - kernel32.dll_:0x7DD97899
+  features:
+    - and:
+      - api: NtQueryInformationProcess
+      # ProcessDebugPort is information class 7: the class constant is what
+      # identifies the check, the API alone is used for many other queries
+      - number: 0x7 = ProcessDebugPort
+      # the returned port is tested straight after the call; non-zero means
+      # that a debugger is attached
+      - or:
+        - mnemonic: test
+        - mnemonic: cmp
