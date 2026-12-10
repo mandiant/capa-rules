@@ -52,3 +52,18 @@ rule:
             - arch: amd64
             - offset: 0x20 = PEB->ProcessParameters
             - offset: 0x70 = PEB->ProcessParameters->CommandLine
+      - and:
+        - description: copy the remote PEB and process parameters structures, then overwrite the command line
+        - arch: amd64
+        - or:
+          - api: NtQueryInformationProcess
+          - api: ZwQueryInformationProcess
+        - api: WriteProcessMemory
+        - basic block:
+          - and:
+            - api: ReadProcessMemory
+            - number: 0x2C8 = sizeof(PEB)
+        - basic block:
+          - and:
+            - api: ReadProcessMemory
+            - number: 0x80 = sizeof(RTL_USER_PROCESS_PARAMETERS)
