@@ -19,9 +19,13 @@ rule:
       - string: "SSLeay wolfSSL compatibility"
       - string: "wolfSSL_Init"
       - string: "Please supply a buffer for error string"
-      - 3 or more:
-        - substring: "CLNTSRVR"
-        - substring: "server finished"
-        - substring: "client finished"
-        - substring: "DOGNGRD"
-        - substring: "DOWNGRD"
+      - and:
+        - 3 or more:
+          - substring: "CLNTSRVR"
+          - substring: "server finished"
+          - substring: "client finished"
+          - substring: "DOGNGRD"
+          - substring: "DOWNGRD"
+        - or:
+          - substring: "CLNTSRVR"
+          - substring: "DOGNGRD"
