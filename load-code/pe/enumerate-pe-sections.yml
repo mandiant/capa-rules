@@ -18,6 +18,9 @@ rule:
   features:
     - and:
       - os: windows
+      - or:
+        - arch: i386
+        - arch: amd64
       # there should be some complexity to functions like this
       - count(basic blocks): 3 or more
       - optional:

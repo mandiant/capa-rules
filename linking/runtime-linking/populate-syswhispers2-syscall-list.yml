@@ -17,6 +17,9 @@ rule:
       - 932dab8756ad4ae9a62bde0772d952e4:0x14001BD1E
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - and:
         - description: check ntdll.dll
         - instruction:
