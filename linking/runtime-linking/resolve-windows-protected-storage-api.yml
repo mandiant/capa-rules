@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: resolve Windows Protected Storage API
+    namespace: linking/runtime-linking
+    authors:
+      - Codex
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 138c71e94961fe9e31cec5dfba62a639:0x100D3EA
+      - c56af5561e3f20bed435fb4355cffc29:0x410440
+  features:
+    - and:
+      - match: link function at runtime on Windows
+      - string: "PStoreCreateInstance"
