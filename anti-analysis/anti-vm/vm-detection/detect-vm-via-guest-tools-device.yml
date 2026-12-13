@@ -1,0 +1,39 @@
+rule:
+  meta:
+    name: detect VM via guest tools device
+    namespace: anti-analysis/anti-vm/vm-detection
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    att&ck:
+      - Defense Evasion::Virtualization/Sandbox Evasion::System Checks [T1497.001]
+    mbc:
+      - Anti-Behavioral Analysis::Virtual Machine Detection [B0009]
+    references:
+      - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiVM/VirtualBox.cpp
+      - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiVM/VMWare.cpp
+    examples:
+      - 5e17360d32e9b272bb7e1b97c8e4dca34622ec9ce08fd240fe2758cc3f67dc4a:0x1400016FB
+  features:
+    - and:
+      - os: windows
+      - match: create or open file
+      # the guest additions/tools install device objects that only exist inside the VM,
+      # so a successful open identifies the hypervisor.
+      - or:
+        - string: "\\\\.\\VBoxGuest"
+          description: VirtualBox Guest Driver
+        - string: "\\\\.\\VBoxMiniRdrDN"
+          description: VirtualBox Shared Folders redirector
+        - string: "\\\\.\\pipe\\VBoxMiniRdDN"
+          description: VirtualBox Shared Folders redirector
+        - string: "\\\\.\\VBoxTrayIPC"
+          description: VirtualBox Guest Additions tray IPC
+        - string: "\\\\.\\pipe\\VBoxTrayIPC"
+          description: VirtualBox Guest Additions tray IPC
+        - string: "\\\\.\\HGFS"
+          description: VMware Host Guest File System
+        - string: "\\\\.\\vmci"
+          description: VMware Virtual Machine Communication Interface
