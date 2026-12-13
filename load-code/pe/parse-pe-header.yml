@@ -11,6 +11,7 @@ rule:
       - Execution::Shared Modules [T1129]
     examples:
       - 9324D1A8AE37A36AE560C37448C9705A:0x403DD0
+      - A90E5B3454AA71D9700B2EA54615F44B:0x4326F2  # compares M and Z separately
   features:
     - and:
       - os: windows
@@ -22,13 +23,21 @@ rule:
         - or:
           - number: 0x4550 = IMAGE_NT_SIGNATURE (PE)
           - and:
-            - number: 0x50
-            - number: 0x45
+            - instruction:
+              - mnemonic: cmp
+              - number: 0x50 = P
+            - instruction:
+              - mnemonic: cmp
+              - number: 0x45 = E
         - or:
           - number: 0x5A4D = IMAGE_DOS_SIGNATURE (MZ)
           - and:
-            - number: 0x4D
-            - number: 0x5A
+            - instruction:
+              - mnemonic: cmp
+              - number: 0x4D = M
+            - instruction:
+              - mnemonic: cmp
+              - number: 0x5A = Z
         - optional:
           - and:
             - operand[1].offset: 0x3C = IMAGE_DOS_HEADER.e_lfanew
