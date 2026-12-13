@@ -754,13 +754,11 @@ This should not be a stack offset.
 The parameter is a number; if prefixed with `0x` then in hex format, otherwise, decimal format. Negative offsets are supported.
 An offset can be followed by an optional description.
 
-If the number is only relevant for a particular architecture, then you can use one of the architecture flavors: `number/x32` or `number/x64`.
-
 Examples:
 
 ```yaml
 offset: 0xC
-offset: 0x14 = PEB.BeingDebugged
+offset: 0x2 = PEB.BeingDebugged
 offset: -0x4
 ```
 
@@ -782,6 +780,17 @@ Examples:
 
     mnemonic: xor
     mnemonic: shl
+
+When a pattern depends on an instruction set, pair the mnemonic with an [`arch`](#arch) constraint.
+For example, this pattern looks for an x86 XOR instruction.
+
+```yml
+- and:
+  - or:
+    - arch: i386
+    - arch: amd64
+  - mnemonic: xor
+```
 
 Example rule: [check for trap flag exception](../anti-analysis/anti-debugging/debugger-detection/check-for-trap-flag-exception.yml)
 
@@ -924,21 +933,31 @@ This lets you group logic that should only be found on some architectures, such 
 Valid architectures:
   - `i386` Intel 32-bit
   - `amd64` Intel 64-bit
+  - `aarch64` ARM 64-bit
+  - `any` architecture independent, used for .NET assemblies
 
-Note: today capa only explicitly supports Intel architectures (`i386` and `amd64`). 
-Therefore, most rules assume Intel instructions and mnemonics.
-You don't have to explicitly include this condition in your rules:
+Architecture support varies by backend. For example, BinExport2 can extract features from AArch64 ELF files.
+The value `any` matches an explicit `arch(any)` feature, as seen on AnyCPU assemblies.
+Omit the architecture constraint to match across architectures.
+
+Different instruction sets can use the same [`mnemonic`](#mnemonic) for different operations.
+The meaning of an [`operand`](#operand) index can also vary by instruction set.
+For example, use the following pattern when looking for an x86 LEA instruction.
 
 ```yml
 - and:
-  - mnem: lea
   - or:
-    # this block is not necessary!
     - arch: i386
     - arch: amd64
+  - mnemonic: lea
 ```
 
-However, this can be useful if you have groups of many architecture-specific offsets, such as:
+Put the constraint at the top level when every alternative depends on the same architecture.
+If only one branch depends on it, constrain just that branch. For example,
+[encode data using Base64](../data-manipulation/encoding/base64/encode-data-using-base64.yml)
+checks the architecture for x86 shifts while leaving the .NET API alternatives independent.
+
+Grouping also keeps a rule readable when you have many architecture-specific offsets:
 
 ```yml
 - or:
@@ -955,8 +974,6 @@ However, this can be useful if you have groups of many architecture-specific off
     - offset: 0x30
     - offset: 0x40
 ```
-
-This can be easier to understand than using many `offset/x32` or `offset/x64` features.
 
 Example rule: [get process heap flags](../host-interaction/process/get-process-heap-flags.yml)
 
