@@ -13,6 +13,9 @@ rule:
       - Practical Malware Analysis Lab 16-03.exe_:0x4013d0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - count(api(kernel32.GetTickCount)): 2 or more
       - basic block:
         - and:

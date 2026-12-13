@@ -42,6 +42,9 @@ rule:
       - and:
         # WoW64 PEB address is fetched via the WoW64 Thread Environment Block (TEB) at FS:[0x18]-0x2000
         # https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiDebug/NtGlobalFlag.cpp#L45
+        - or:
+          - arch: i386
+          - arch: amd64
         - characteristic: fs access
         - instruction:
           - mnemonic: sub

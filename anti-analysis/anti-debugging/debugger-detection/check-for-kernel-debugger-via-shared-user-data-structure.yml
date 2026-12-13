@@ -16,6 +16,9 @@ rule:
       - al-khaser_x86.exe_:0x430E60
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - number: 0x7FFE02D4 = UserSharedData->KdDebuggerEnabled
       - instruction:
         - mnemonic: and

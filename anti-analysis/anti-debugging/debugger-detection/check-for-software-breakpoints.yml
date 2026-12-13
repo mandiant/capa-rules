@@ -17,6 +17,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - instruction:
           - mnemonic: cmp
           - number: 0xCC = INT3

@@ -19,6 +19,9 @@ rule:
       - 2855ba06b90e7c64d9bce888e47baf6d:0x4112A3
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - count(api(GetForegroundWindow)): 2 or more
       - api: Sleep
       - mnemonic: cmp

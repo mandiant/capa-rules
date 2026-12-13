@@ -16,6 +16,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - mnemonic: pusha
         - mnemonic: pushad  # vivisect
       - or:

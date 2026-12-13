@@ -12,6 +12,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - count(mnemonic(pusha)): 2 or more
         # vivisect
         - count(mnemonic(pushad)): 2 or more

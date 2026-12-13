@@ -18,7 +18,11 @@ rule:
       - https://research.nccgroup.com/2017/12/13/hidden-cobra-volgmer-a-technical-analysis/
       - https://shasaurabh.blogspot.com/2017/07/virtual-machine-detection-techniques.html
   features:
-    # vpcext imm8 imm8
-    # result in ebx
-    # if ebx == 0: Virtual PC detected, else: illegal instruction exception
-    - mnemonic: vpcext
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      # vpcext imm8 imm8
+      # result in ebx
+      # if ebx == 0: Virtual PC detected, else: illegal instruction exception
+      - mnemonic: vpcext
