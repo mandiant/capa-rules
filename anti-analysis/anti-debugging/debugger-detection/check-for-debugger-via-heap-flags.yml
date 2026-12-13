@@ -1,0 +1,46 @@
+rule:
+  meta:
+    name: check for debugger via heap flags
+    namespace: anti-analysis/anti-debugging/debugger-detection
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires offset features
+    mbc:
+      - Anti-Behavioral Analysis::Debugger Detection::ProcessHeap [B0001.021]
+    references:
+      - https://www.reverseengineering.app/en/techniques/heap-flags
+      - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiDebug/ProcessHeap_Flags.cpp
+    examples:
+      - 5e17360d32e9b272bb7e1b97c8e4dca34622ec9ce08fd240fe2758cc3f67dc4a:0x1400016FB
+  features:
+    - and:
+      - os: windows
+      - or:
+        - match: get process heap flags
+        - match: get process heap force flags
+        # the heap base address may also come from GetProcessHeap, rather than PEB->ProcessHeap
+        - api: GetProcessHeap
+      # the loader sets the checking bits when the process is created by a debugger.
+      # checking ForceFlags against zero, like al-khaser does, involves no distinctive
+      # constant, so that variant isn't recognized here.
+      - basic block:
+        - or:
+          # Some checks use the 32-bit layout even in 64-bit code (see example at 0x14000195C).
+          # Flags is HEAP_GROWABLE alone when not debugged
+          - and:
+            - or:
+              - offset: 0x40 = ProcessHeap->Flags (32-bit, >= Vista)
+              - offset: 0x70 = ProcessHeap->Flags (64-bit, >= Vista)
+            - or:
+              - number: 0x40000062 = HEAP_GROWABLE | HEAP_TAIL_CHECKING_ENABLED | HEAP_FREE_CHECKING_ENABLED | HEAP_VALIDATE_PARAMETERS_ENABLED
+              - number: 0x40000060 = HEAP_TAIL_CHECKING_ENABLED | HEAP_FREE_CHECKING_ENABLED | HEAP_VALIDATE_PARAMETERS_ENABLED
+              - number: 0x40000002 = HEAP_GROWABLE | HEAP_VALIDATE_PARAMETERS_ENABLED
+              - number: 0xFFFFFFFD = ~HEAP_GROWABLE
+          # ForceFlags is zero when not debugged, so it never carries HEAP_GROWABLE
+          - and:
+            - or:
+              - offset: 0x44 = ProcessHeap->ForceFlags (32-bit, >= Vista)
+              - offset: 0x74 = ProcessHeap->ForceFlags (64-bit, >= Vista)
+            - number: 0x40000060 = HEAP_TAIL_CHECKING_ENABLED | HEAP_FREE_CHECKING_ENABLED | HEAP_VALIDATE_PARAMETERS_ENABLED
