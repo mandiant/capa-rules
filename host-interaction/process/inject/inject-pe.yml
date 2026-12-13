@@ -16,6 +16,9 @@ rule:
       - ce8d7590182db2e51372a4a04d6a0927a65b2640739f9ec01cfd6c143b1110da:0x4014E0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - characteristic: loop
       - optional:
         - or:

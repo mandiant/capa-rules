@@ -22,5 +22,8 @@ rule:
         # lea     r9d, [rcx+4]  ; flProtect
         # call    cs:VirtualAlloc
         - instruction:
+          - or:
+            - arch: i386
+            - arch: amd64
           - mnemonic: lea
           - offset: 0x4 = PAGE_READWRITE

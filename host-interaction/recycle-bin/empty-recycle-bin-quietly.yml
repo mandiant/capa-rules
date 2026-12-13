@@ -15,6 +15,9 @@ rule:
       - 276F691A3DF25481F59D79781799E35F:0x1400254E0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - api: SHEmptyRecycleBin
       - instruction:
         - or:

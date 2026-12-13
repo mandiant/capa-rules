@@ -12,6 +12,9 @@ rule:
       - Collection::Input Capture::Keylogging [T1056.001]
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         - description: get raw input
         - and:

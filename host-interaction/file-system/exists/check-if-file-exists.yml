@@ -18,12 +18,18 @@ rule:
     - or:
       - basic block:
         - and:
+          - or:
+            - arch: i386
+            - arch: amd64
           - api: kernel32.GetFileAttributes
           - instruction:
             - mnemonic: cmp
             - number: 0xFFFFFFFF = INVALID_FILE_ATTRIBUTES
       - basic block:
         - and:
+          - or:
+            - arch: i386
+            - arch: amd64
           - api: kernel32.GetLastError
           - instruction:
             - mnemonic: cmp

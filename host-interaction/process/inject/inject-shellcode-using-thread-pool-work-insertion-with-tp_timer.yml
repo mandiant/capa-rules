@@ -33,6 +33,9 @@ rule:
           - offset: 0x130 = ThreadpoolTimer->WindowStartLinks.Children.Blink
         - instruction:
           - description: set timeout to -10000000
+          - or:
+            - arch: i386
+            - arch: amd64
           - mnemonic: mov
           - or:
             - number: 0x0FFFFFFFFFF676980

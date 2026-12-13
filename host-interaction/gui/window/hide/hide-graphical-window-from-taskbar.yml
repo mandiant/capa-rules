@@ -17,6 +17,9 @@ rule:
       - 79252f58d486aee8c08a8a7ebd36ae11ab5798b289e7f88e71eacf8637c340cc:0x180004B22
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - api: GetWindowLongPtr
       - api: SetWindowLongPtr
       - number: 0x0FFFFFFEC = GWL_EXSTYLE (-20)

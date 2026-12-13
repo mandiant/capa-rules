@@ -14,6 +14,9 @@ rule:
     # should return NULL here, but some sandboxes/emulation may instead
     # return a valid handle
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - api: user32.LoadIcon
       - number: 0x0
       - mnemonic: test
