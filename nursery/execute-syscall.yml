@@ -24,6 +24,9 @@ rule:
         - api: syscall # https://man7.org/linux/man-pages/man2/syscall.2.html
       - and:
         - or:
+          - arch: i386
+          - arch: amd64
+        - or:
           - mnemonic: sysenter
           - mnemonic: syscall
           - instruction:

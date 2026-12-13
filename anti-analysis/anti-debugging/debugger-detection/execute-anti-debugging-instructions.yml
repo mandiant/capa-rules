@@ -12,6 +12,10 @@ rule:
     examples:
       - Practical Malware Analysis Lab 16-03.exe_:0x401300
   features:
-    - or:
-      - count(mnemonic(rdtsc)): 2 or more
-      - mnemonic: icebp
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - count(mnemonic(rdtsc)): 2 or more
+        - mnemonic: icebp

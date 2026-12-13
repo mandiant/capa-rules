@@ -17,6 +17,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - description: read/write EFLAGS register
         - and:
           - mnemonic: pushf

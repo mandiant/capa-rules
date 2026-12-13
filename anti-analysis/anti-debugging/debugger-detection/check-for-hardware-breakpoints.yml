@@ -15,6 +15,9 @@ rule:
       - al-khaser_x86.exe_:0x42035D
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - api: kernel32.GetThreadContext
       - number: 0x10010 = CONTEXT_DEBUG_REGISTERS
       - offset: 0x4 = DR0

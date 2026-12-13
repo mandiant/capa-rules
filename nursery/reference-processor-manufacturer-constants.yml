@@ -15,6 +15,9 @@ rule:
       - https://en.wikipedia.org/wiki/CPUID
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - mnemonic: cmp
       - or:
         - number: 0x61774D56 = 'awMV' (VMware)

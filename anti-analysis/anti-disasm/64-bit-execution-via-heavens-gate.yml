@@ -18,6 +18,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - description: set up retf to push 0x33 to CS indicating 64-bit mode
         - instruction:
           - mnemonic: push

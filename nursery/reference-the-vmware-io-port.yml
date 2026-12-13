@@ -13,6 +13,9 @@ rule:
       - Anti-Behavioral Analysis::Virtual Machine Detection::Unique Hardware/Firmware Check - I/O Communication Port [B0009.025]
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - mnemonic: in
       - number: 0x564D5868 = VMXh
       - number: 0x5658 = VX
