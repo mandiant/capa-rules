@@ -15,6 +15,9 @@ rule:
       - 3d0d79c4715e5b6dd2f8704e4878d57646d5a92e1116aec2ef81a5679ba45cd8:0x14005BB40
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - match: contain loop
       - or:
         - and:

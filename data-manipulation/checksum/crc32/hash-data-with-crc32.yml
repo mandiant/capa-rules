@@ -16,6 +16,9 @@ rule:
   features:
     - or:
       - and:
+        - or:
+          - arch: i386
+          - arch: amd64
         - number: 1 = bits in a byte
         - instruction:
           - description: is bit set?
