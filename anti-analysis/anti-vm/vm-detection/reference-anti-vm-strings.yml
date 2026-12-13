@@ -16,12 +16,11 @@ rule:
       - https://github.com/ctxis/CAPE/blob/master/modules/signatures/antivm_*
       - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiVM/Generic.cpp
     examples:
-      - Practical Malware Analysis Lab 17-02.dll_
+      - al-khaser_x86.exe_
   features:
     - or:
       - string: /HARDWARE\\ACPI\\(DSDT|FADT|RSDT)\\BOCHS/i
       - string: /HARDWARE\\DESCRIPTION\\System\\(SystemBiosVersion|VideoBiosVersion)/i
-      - string: /HARDWARE\\DESCRIPTION\\System\\CentralProcessor/i
       - string: /HARDWARE\\DEVICEMAP\\Scsi\\Scsi Port 0\\Scsi Bus 0\\Target Id 0\\Logical Unit Id 0/i
       - string: /SYSTEM\\(ControlSet\d{3}|CurrentControlSet)\\Enum\\IDE/i
       - string: /SYSTEM\\(ControlSet\d{3}|CurrentControlSet)\\Services\\Disk\\Enum\\/i
@@ -35,14 +34,14 @@ rule:
       - string: /Microsoft Hv/i
         description: Microsoft Hyper-V or Windows Virtual PC
       # https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiVM/Generic.cpp#L8
+      # pstorec.dll also implements Windows Protected Storage.
+      # See "check for sandbox and av modules" for checks via GetModuleHandle.
       - string: /avghookx\.dll/i
         description: AVG
       - string: /avghooka\.dll/i
         description: AVG
       - string: /snxhk\.dll/i
         description: Avast
-      - string: /pstorec\.dll/i
-        description: SunBelt Sandbox
       - string: /vmcheck\.dll/i
         description: Virtual PC
       - string: /wpespy\.dll/i
@@ -52,14 +51,7 @@ rule:
       - string: /cmdvrt32\.dll/i
         description: Comodo Container
       # https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/AntiVM/Generic.cpp#L46
-      - string: /sample\.exe/i
-      - string: /bot\.exe/i
-      - string: /sandbox\.exe/i
-      - string: /malware\.exe/i
-      - string: /test\.exe/i
-      - string: /klavme\.exe/i
-      - string: /myapp\.exe/i
-      - string: /testapp\.exe/i
+      - string: /(^|[\\/"\s])(sample|bot|sandbox|malware|test|klavme|myapp|testapp)\.exe\b/i
       - string: /vmusrvc\.exe/i
         description: Microsoft Virtual PC / Hyper-V
       - string: /vmsrvc\.exe/i
