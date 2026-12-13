@@ -14,6 +14,7 @@ rule:
       - https://stackoverflow.com/a/15770935/87207
     examples:
       - 3aa7ee4d67f562933bc998f352b1f319:0x705413A0
+      - 805f79e57e4ce24b95a04541e4ea55dd2ce9ba314ab2c43491328204bc25d017:0x6000016
   features:
     - or:
       - and:
@@ -26,5 +27,4 @@ rule:
         - optional:
           - api: kernel32.GetStdHandle
           - number: 0xfffffff5 = STD_OUTPUT_HANDLE
-      - api: System.Console::Write
-      - api: System.Console::WriteLine
+      - api: System.Console::MoveBufferArea
