@@ -13,6 +13,9 @@ rule:
       - 6fcc13563aad936c7d0f3165351cb453:0x4026C0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - characteristic: loop
         description: Iterate over CC digits
       - or:

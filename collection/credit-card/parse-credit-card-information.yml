@@ -13,6 +13,9 @@ rule:
       - 1d8fd13c890060464019c0f07b928b1a:0x402860
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - 3 or more:
         - instruction:
           - mnemonic: cmp

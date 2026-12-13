@@ -9,6 +9,9 @@ rule:
       dynamic: unsupported  # requires mnemonic features
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - instruction:
         - mnemonic: cmp
         - number: 0x5E = '^' (Track 1 separator)

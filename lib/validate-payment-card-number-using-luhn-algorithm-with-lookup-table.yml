@@ -14,6 +14,9 @@ rule:
       - 60abaef3fda131ffa20df480cb3f8029:0x4048e0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - not:
         - characteristic: nzxor
       - characteristic: loop
