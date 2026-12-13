@@ -20,6 +20,9 @@ rule:
           - api: wininet.InternetCheckConnection
         - optional:
           - instruction:
+            - or:
+              - arch: i386
+              - arch: amd64
             - mnemonic: cmp
             - or:
               - number: 0 = FALSE

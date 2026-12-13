@@ -32,5 +32,8 @@ rule:
           - offset: 0xE0 = Task.ListEntry.Blink
         - instruction:
           - description: set WorkState.Exchange to 2
+          - or:
+            - arch: i386
+            - arch: amd64
           - mnemonic: mov
           - number: 0x2

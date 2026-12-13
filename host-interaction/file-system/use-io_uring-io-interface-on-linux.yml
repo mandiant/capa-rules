@@ -16,6 +16,9 @@ rule:
     - and:
       - os: linux
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - mnemonic: syscall
         - and:
           - mnemonic: int

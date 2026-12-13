@@ -16,6 +16,9 @@ rule:
     - and:
       - os: windows
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - number: 0x20000013 = HTTP_QUERY_FLAG_NUMBER | HTTP_QUERY_STATUS_CODE
         - number: 0x13 = HTTP_QUERY_STATUS_CODE
       - optional:
