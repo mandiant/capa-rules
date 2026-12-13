@@ -9,10 +9,20 @@ rule:
       dynamic: span of calls
     mbc:
       - Communication::HTTP Communication::Connect to Server [C0002.009]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/wininet/nf-wininet-internetconnecta
     examples:
-      - 6f99a2c8944cb02ff28c6f9ced59b161:0x40E2F0
+      - 6f99a2c8944cb02ff28c6f9ced59b161:0x40DA10
   features:
-    - and:
-      - optional:
-        - match: create HTTP request
-      - api: wininet.InternetConnect
+    - or:
+      - basic block:
+        - and:
+          - api: wininet.InternetConnect
+          - number: 3 = INTERNET_SERVICE_HTTP
+      - call:
+        - and:
+          - api: wininet.InternetConnect
+          - number: 3 = INTERNET_SERVICE_HTTP
+      - and:
+        - api: wininet.InternetConnect
+        - api: wininet.HttpOpenRequest
