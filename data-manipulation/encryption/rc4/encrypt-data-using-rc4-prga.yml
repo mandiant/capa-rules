@@ -17,6 +17,7 @@ rule:
       - 34404A3FB9804977C6AB86CB991FB130:0x403E50
       - 9324D1A8AE37A36AE560C37448C9705A:0x4049F0
       - 73CE04892E5F39EC82B00C02FC04C70F:0x4064C6
+      - 873275CE8BF88EF66E9FA0C74B5C2A1E:0x401FDA # modulo 256 via idiv
   features:
     - and:
       - or:
@@ -24,6 +25,17 @@ rule:
         - arch: amd64
       # TODO: maybe add characteristic for nzxor reg size
       - count(characteristic(nzxor)): 1
+      # Hash and checksum loops often shift or multiply the XOR accumulator.
+      # Keep this check local to the XOR block. Division can implement modulo 256.
+      - basic block:
+        - and:
+          - characteristic: nzxor
+          - not:
+            - or:
+              - mnemonic: shl
+              - mnemonic: shr
+              - mnemonic: mul
+              - mnemonic: imul
       - or:
         - match: calculate modulo 256 via x86 assembly
         # compiler may do this via zero-extended mov from 8-bit register
