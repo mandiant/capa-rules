@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: initialize WinINet library
+    namespace: communication
+    authors:
+      - michael.hunhoff@mandiant.com
+      - anushka.virgaonkar@mandiant.com
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/wininet/nf-wininet-internetopena
+    examples:
+      - 6f99a2c8944cb02ff28c6f9ced59b161:0x40E2F0
+      - Practical Malware Analysis Lab 20-02.exe_:0x401380
+  features:
+    - and:
+      - api: wininet.InternetOpen
