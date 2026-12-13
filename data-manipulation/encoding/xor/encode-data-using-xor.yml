@@ -13,7 +13,7 @@ rule:
       - Defense Evasion::Obfuscated Files or Information::Encoding-Standard Algorithm [E1027.m02]
       - Data::Encode Data::XOR [C0026.002]
     examples:
-      - 2D3EDC218A90F03089CC01715A9F047F:0x403D7E
+      - 2D3EDC218A90F03089CC01715A9F047F:0x4031C6
   features:
     - and:
       - characteristic: tight loop
@@ -21,6 +21,11 @@ rule:
       - not:
         - description: filter for potential false positives
         - or:
+          - or:
+            - description: checksums and hashes that mix input bytes with XOR
+            - number: 0xEDB88320 = reflected CRC32 polynomial
+            - number: 0x01000193 = FNV prime (32-bit)
+            - number: 0x100000001B3 = FNV prime (64-bit)
           - or:
             - description: unsigned bitwise negation operation (~i)
             - number: 0xFFFFFFFF = bitwise negation for unsigned 32 bits
