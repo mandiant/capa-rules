@@ -19,6 +19,9 @@ rule:
       - 7FD2E2E3C88675D877190ABAA3002B55:0x010004EC0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         - and:
           - instruction:

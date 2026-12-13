@@ -22,6 +22,9 @@ rule:
     #   e[31] &= 0x7f;
     #   e[31] |= 0x40;
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - instruction:
         - description: clear bits 0, 1, and 2 of the first byte
         - mnemonic: and

@@ -16,6 +16,9 @@ rule:
       - df814d4b55912e4ba404c62080b3a7eda70a3c6283ea740f8a14a9116d803259:0x1000100F
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - count(basic blocks): 6 or fewer
       - basic block:
         - and:

@@ -20,6 +20,9 @@ rule:
       - e69a8eb94f65480980deaf1ff5a431a6:0x405D0D
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - instruction:
         - mnemonic: shl
         - number: 0x0F = (v << (32 - 17)) from ROTR32(x, 17) in F2(x)

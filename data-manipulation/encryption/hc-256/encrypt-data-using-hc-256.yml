@@ -19,6 +19,9 @@ rule:
       - f59035192098e44b86c4648a0de4078edbe80352260276f4755d15d354f5fc58:14006DA50
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         # from: hc128_generate:
         #

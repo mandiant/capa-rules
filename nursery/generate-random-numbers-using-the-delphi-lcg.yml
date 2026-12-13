@@ -14,6 +14,9 @@ rule:
       - https://community.osr.com/discussion/130410/generating-random-numbers
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - instruction:
         - mnemonic: imul
         - number: 0x8088405 = multiplier a

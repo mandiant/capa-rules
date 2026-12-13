@@ -19,6 +19,9 @@ rule:
       - 91B08896FBDA9EDB8B6F93A6BC811EC6:0x180003562
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - characteristic: nzxor
       - number: 0x17 = 23 from line 153, tem0 = rotrFixed((ctx->T[(v)]),23);
       - number: 0xA = 10 from line 154, tem1 = rotrFixed((ctx->X[(c)]),10);

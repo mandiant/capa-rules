@@ -13,12 +13,16 @@ rule:
       - Defense Evasion::Obfuscated Files or Information::Encryption-Standard Algorithm [E1027.m05]
       - Cryptography::Encrypt Data::AES [C0027.001]
   features:
-    - or:
-      - mnemonic: aesenc = Perform One Round of an AES Encryption Flow
-      - mnemonic: vaesenc
-      - mnemonic: aesenclast = Perform Last Round of an AES Encryption Flow
-      - mnemonic: vaesenclast
-      - mnemonic: aesimc = Perform the AES InvMixColumn Transformation
-      - mnemonic: vaesimc
-      - mnemonic: aeskeygenassist = AES Round Key Generation Assist
-      - mnemonic: vaeskeygenassist
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - mnemonic: aesenc = Perform One Round of an AES Encryption Flow
+        - mnemonic: vaesenc
+        - mnemonic: aesenclast = Perform Last Round of an AES Encryption Flow
+        - mnemonic: vaesenclast
+        - mnemonic: aesimc = Perform the AES InvMixColumn Transformation
+        - mnemonic: vaesimc
+        - mnemonic: aeskeygenassist = AES Round Key Generation Assist
+        - mnemonic: vaeskeygenassist

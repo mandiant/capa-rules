@@ -22,6 +22,9 @@ rule:
   features:
     - or:
       - and:
+        - or:
+          - arch: i386
+          - arch: amd64
         - mnemonic: shl
         - mnemonic: shr
         - number: 0x3F = modulo 64

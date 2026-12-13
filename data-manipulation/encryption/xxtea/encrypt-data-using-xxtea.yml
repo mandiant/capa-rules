@@ -18,6 +18,9 @@ rule:
       - 2F9FF544D5CC945B453356F9B20C07D8:0x0040AA10
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         - and:
           - instruction:

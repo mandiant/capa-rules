@@ -20,6 +20,9 @@ rule:
       - 009c2377b67997b0da1579f4bbc822c1:0x405CF0
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       # `sub  eax, 3`  Subtract 3 to calculate pads needed
       - instruction:
         - mnemonic: sub

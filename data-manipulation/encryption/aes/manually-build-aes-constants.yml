@@ -23,6 +23,9 @@ rule:
   features:
     - and:
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - count(mnemonic(rol)): 4 or more
         - count(mnemonic(shl)): 4 or more
       - count(number(0x63)): 2
