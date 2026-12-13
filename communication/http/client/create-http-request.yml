@@ -11,11 +11,11 @@ rule:
     mbc:
       - Communication::HTTP Communication::Create Request [C0002.012]
     examples:
-      - 6f99a2c8944cb02ff28c6f9ced59b161:0x40E2F0
+      - 6f99a2c8944cb02ff28c6f9ced59b161:0x40DA10
   features:
     - and:
       - or:
-        - api: wininet.InternetOpen
+        - api: wininet.HttpOpenRequest
         - api: System.Net.WebRequest::Create
         - api: System.Net.WebRequest::CreateDefault
         - api: System.Net.WebRequest::CreateHttp
