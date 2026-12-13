@@ -20,12 +20,14 @@ rule:
       - string: /tcpview(\.exe)?/i
       - string: /autoruns(\.exe)?/i
       - string: /autorunsc(\.exe)?/i
-      - string: /filemon(\.exe)?/i
+      - string: /\bfilemon(64)?\b/i
       - string: /procmon(\.exe)?/i
       - string: /regmon(\.exe)?/i
-      - string: /procexp(\.exe)?/i
-      - string: /\bida[gqtuw]?(\.exe)?$/i
-      - string: /ida[gqtuw]?64(\.exe)?$/i
+      - string: /\bprocexp(64a?)?\b/i
+      # IDAT alone is also a PNG chunk type.
+      - string: /\bidat\.exe$/i
+      - string: /(^|[\\/])ida[gquw]?(\.exe)?$/i
+      - string: /(^|[\\/])ida[gqtuw]?64(\.exe)?$/i
       - string: /ImmunityDebugger(\.exe)?/i
       - string: /Wireshark(\.exe)?/i
       - string: /dumpcap(\.exe)?/i
@@ -48,7 +50,7 @@ rule:
       - string: /fakenet(\.exe)?/i
       - string: /netmon(\.exe)?/i
       - string: /WPE PRO(\.exe)?/i
-      - string: /decompile(\.exe)?/i
+      - string: /^decompile$|\bdecompile\.exe\b/i
       - string: /scylla/i
       - string: /megadumper/i
       - string: /apdagent(\.exe)?/i
@@ -60,19 +62,20 @@ rule:
       - string: /cutter(\.exe)?/i
       - string: /dbgx\.shell(\.exe)?/i
       - string: /df5serv(\.exe)?/i
-      - string: /frida(\.exe)?/i
+      # Avoid matching Friday in runtime date tables.
+      - string: /frida\b/i
       - string: /httpanalyzerv7(\.exe)?/i
       - string: /httpdebuggerui(\.exe)?/i
       - string: /netcat(\.exe)?/i
       - string: /pin\.exe/i
       - string: /prl_tools(\.exe)?/i
       - string: /qemu-ga(\.exe)?/i
-      - string: /rammap(\.exe)?/i
+      - string: /\brammap\b/i
       - string: /rammap64(\.exe)?/i
       - string: /rdpclip(\.exe)?/i
-      - string: /tasklist/i
+      - string: /\btasklist\b/i
       - string: /cred-store(\.exe)?/i
-      - string: /decoder\.exe/i
+      - string: /(^|[\\/"\s])decoder\.exe\b/i
       - string: /dnspy(\.exe)?/i
       - string: /drrun(\.exe)?/i
       - string: /dumpit(\.exe)?/i
@@ -87,9 +90,9 @@ rule:
       - string: /mitmdump(\.exe)?/i
       - string: /pestudio(\.exe)?/i
       - string: /private-cloud-proxy(\.exe)?/i
-      - string: /process\.exe/i
+      - string: /\bprocess\.exe\b/i
       - string: /r2\.exe/i
       - string: /rekall(\.exe)?/i
-      - string: /tcpdump(\.exe)?/i
+      - string: /(^|[\\/"\s])tcpdump\b/i
       - string: /windasm(\.exe)?/i
       - string: /x32dbgn(\.exe)?/i
