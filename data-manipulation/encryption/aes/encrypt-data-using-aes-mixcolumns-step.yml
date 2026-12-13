@@ -19,6 +19,9 @@ rule:
       - 1e9fc7f32bd5522dd0222932eb9f1d8bd0a2e132c7b46cfcc622ad97831e6128:0x40e3de
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       # for (c = 0; c < 4; c++)
       - characteristic: loop
       - instruction:

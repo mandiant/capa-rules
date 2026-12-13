@@ -18,6 +18,9 @@ rule:
       - https://attack.mitre.org/software/S0076/
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - characteristic: tight loop
       - count(mnemonic(ror)): 5
       - count(mnemonic(xor)): 5

@@ -19,6 +19,9 @@ rule:
       - 73CE04892E5F39EC82B00C02FC04C70F:0x4064C6
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       # TODO: maybe add characteristic for nzxor reg size
       - count(characteristic(nzxor)): 1
       - or:

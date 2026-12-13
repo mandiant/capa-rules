@@ -14,8 +14,12 @@ rule:
     examples:
       - 66602B5FAB602CB4E6F754748D249542:0x4097D0
   features:
-    - or:
-      - mnemonic: aesdec = Perform One Round of an AES Decryption Flow
-      - mnemonic: vaesdec
-      - mnemonic: aesdeclast = Perform Last Round of an AES Decryption Flow
-      - mnemonic: vaesdeclast
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - mnemonic: aesdec = Perform One Round of an AES Decryption Flow
+        - mnemonic: vaesdec
+        - mnemonic: aesdeclast = Perform Last Round of an AES Decryption Flow
+        - mnemonic: vaesdeclast

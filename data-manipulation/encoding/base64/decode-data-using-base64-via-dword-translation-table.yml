@@ -18,6 +18,9 @@ rule:
       - 09bf850be5da44a1c3629a1f62813a83:0x10001100
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - mnemonic: shl
       - or:
         - mnemonic: sar

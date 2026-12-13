@@ -18,6 +18,9 @@ rule:
       - 44461306A604D2CD9883C2BB623AF276:0x10004810
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         - and:
           - instruction:

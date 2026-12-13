@@ -19,6 +19,9 @@ rule:
       - d890c1c67d83f1131c065b5eb5f263cbf54559dbcdb4562c3bde3dc30d1a3205:0x1929D
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - match: contain loop
       - mnemonic: add
       - count(characteristic(nzxor)): 2 or more
