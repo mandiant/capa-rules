@@ -21,6 +21,10 @@ rule:
       - 09BF850BE5DA44A1C3629A1F62813A83:0x10006010
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+        - arch: aarch64  # mul and nzxor also apply to AArch64
       - optional:
         - characteristic: loop
         - number: 0xcbf29ce484222325 = FNV_offset_basis, unused by FNV-0

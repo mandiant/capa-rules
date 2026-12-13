@@ -13,6 +13,9 @@ rule:
       - https://www.partow.net/programming/hashfunctions/
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - number: 0xaaaaaaaa
       - instruction:
         - description: hash << 7

@@ -21,6 +21,9 @@ rule:
       - 757139E76FAE876AE50DD2C3AC11D5D8:0x413074
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - description: aP_depack
       - match: contain loop
       - instruction:

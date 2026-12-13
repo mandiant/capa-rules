@@ -11,6 +11,9 @@ rule:
       - https://github.com/abrandoned/murmur2/blob/master/MurmurHash2.c
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - mnemonic: imul
       - or:
         - number: 0xc6a4a7935bd1e995 = 64-bit mixing constant m

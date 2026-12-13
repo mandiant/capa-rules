@@ -35,6 +35,9 @@ rule:
       - basic block:
         - and:
           - description: 'hash >> 16; hash >> 13; hash >> 16'
+          - or:
+            - arch: i386
+            - arch: amd64
           - count(mnemonic(shr)): 3
           - instruction:
             - mnemonic: shr
@@ -45,6 +48,9 @@ rule:
           - optional:
             - count(characteristic(nzxor)): 3 or more
       - and:
+        - or:
+          - arch: i386
+          - arch: amd64
         # Group this two blocks under an `and` as on their own they are not
         # unique enough and would cause false positives
         - instruction:

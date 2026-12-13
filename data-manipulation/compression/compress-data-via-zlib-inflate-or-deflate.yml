@@ -24,6 +24,9 @@ rule:
         - bytes: 60 07 00 00 00 08 50 00 00 08 10 00 14 08 73 00 = Length of fixed Huffman table
       - and:
         - description: Captures artifacts in ZLIB deflate
+        - or:
+          - arch: i386
+          - arch: amd64
         - operand[1].number: 0x2A = INIT_STATE
         - basic block:
           - and:

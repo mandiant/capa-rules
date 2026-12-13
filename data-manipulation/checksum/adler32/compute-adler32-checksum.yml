@@ -15,6 +15,9 @@ rule:
       - 42E81CC1145BA3C1936A6CF9B8DA0CCD:0x10001000
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - basic block:
         - and:
           - instruction:
