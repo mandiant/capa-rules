@@ -13,6 +13,9 @@ rule:
     - and:
       - os: windows
       - or:
+        - arch: i386
+        - arch: amd64
+      - or:
         - characteristic: loop
         - mnemonic: movzx
       - and:

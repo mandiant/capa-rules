@@ -17,26 +17,30 @@ rule:
     examples:
       - 64ce9ab801d9bef5284b408c3373dd30ba2dc6952c0950c8049be067b5f24530:0x6DB42430
   features:
-    - or:
-      - basic block:
-        - and:
-          - mnemonic: add
-          - or:
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - basic block:
+          - and:
+            - mnemonic: add
+            - or:
+              - instruction:
+                - mnemonic: imul
+                - operand[2].number: 0x801
+              - and:
+                - mnemonic: mul
+                - number: 0x801
             - instruction:
-              - mnemonic: imul
-              - operand[2].number: 0x801
-            - and:
-              - mnemonic: mul
-              - number: 0x801
-          - instruction:
-            - mnemonic: or
-            - operand[1].number: 0x2800000
-      - basic block:
-        - and:
-          - mnemonic: add
-          - instruction:
-            - mnemonic: shl
-            - operand[1].number: 0xB
-          - instruction:
-            - mnemonic: or
-            - operand[1].number: 0x2800000
+              - mnemonic: or
+              - operand[1].number: 0x2800000
+        - basic block:
+          - and:
+            - mnemonic: add
+            - instruction:
+              - mnemonic: shl
+              - operand[1].number: 0xB
+            - instruction:
+              - mnemonic: or
+              - operand[1].number: 0x2800000

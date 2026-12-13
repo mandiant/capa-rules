@@ -13,6 +13,9 @@ rule:
       - d890c1c67d83f1131c065b5eb5f263cbf54559dbcdb4562c3bde3dc30d1a3205:0x1641B
   features:
     - and:
+      - or:
+        - arch: i386
+        - arch: amd64
       - 3 or more:
         - instruction:
           - description: _MethodInfoVtbl->Invoke_3

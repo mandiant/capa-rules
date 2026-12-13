@@ -17,26 +17,30 @@ rule:
       - B43FCA5283BFC7022553EFF663683834:0x12F
       - 4BF70EA92979DD88C9761EE848370050:0x28b
   features:
-    - or:
-      - basic block:
-        - and:
-          - description: 64-bit constants
-          - mnemonic: mov
-          - number: 0x880355F21E6D1965
-          - number: 0x2127599BF4325C37
-          - mnemonic: add
-      - basic block:
-        - and:
-          - description: 32-bit constants
-          - mnemonic: push
-          - number: 0x880355F2
-          - number: 0x1E6D1965
-          - mnemonic: shr
-          - mnemonic: xor
-      - basic block:
-        - and:
-          - mnemonic: push
-          - number: 0x2127599B
-          - mnemonic: shr
-          - mnemonic: xor
-          - number: 0xF4325C37
+    - and:
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - basic block:
+          - and:
+            - description: 64-bit constants
+            - mnemonic: mov
+            - number: 0x880355F21E6D1965
+            - number: 0x2127599BF4325C37
+            - mnemonic: add
+        - basic block:
+          - and:
+            - description: 32-bit constants
+            - mnemonic: push
+            - number: 0x880355F2
+            - number: 0x1E6D1965
+            - mnemonic: shr
+            - mnemonic: xor
+        - basic block:
+          - and:
+            - mnemonic: push
+            - number: 0x2127599B
+            - mnemonic: shr
+            - mnemonic: xor
+            - number: 0xF4325C37
