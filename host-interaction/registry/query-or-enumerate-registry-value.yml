@@ -13,6 +13,8 @@ rule:
       - Discovery::Query Registry [T1012]
     mbc:
       - Operating System::Registry::Query Registry Value [C0036.006]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerymultiplevaluekey
     examples:
       - BFB9B5391A13D0AFD787E87AB90F14F5:0x13145B5A
       - Practical Malware Analysis Lab 03-02.dll_:0x100047AD
@@ -27,8 +29,10 @@ rule:
         - api: advapi32.RegQueryValueEx
         - api: advapi32.RegQueryMultipleValues
         - api: ZwQueryValueKey
+        - api: ZwQueryMultipleValueKey
         - api: ZwEnumerateValueKey
         - api: NtQueryValueKey
+        - api: NtQueryMultipleValueKey
         - api: NtEnumerateValueKey
         - api: RtlQueryRegistryValues
         - api: SHGetValue
