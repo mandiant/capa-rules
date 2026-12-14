@@ -9,5 +9,7 @@ rule:
       dynamic: file
     examples:
       - 464EF2CA59782CE697BC329713698CCC  # level32.exe
+      - 203BD48BCC18434314AD60F4C8BC21E3D3422EB0624B22B827410F9BC63B4082
   features:
-    - string: /:\\.*\.pdb/
+    # Non-ASCII directory names can leave only the end of the path in the extracted string.
+    - string: /[\\/][^\\/\r\n]+\.pdb$/i
