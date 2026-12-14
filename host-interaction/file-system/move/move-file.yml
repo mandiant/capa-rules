@@ -12,6 +12,7 @@ rule:
       - File System::Move File [C0063]
     examples:
       - Practical Malware Analysis Lab 01-04.exe_:0x401350
+      - 55D77AB16377A8A314982F723FCC6FAE:0x464F63  # SHFileOperationW (FO_MOVE)
   features:
     - or:
       - api: kernel32.MoveFile
@@ -25,9 +26,8 @@ rule:
       - basic block:
         - and:
           - number: 1 = FO_MOVE
-          - or:
-            - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation
       - call:
         - and:
           - number: 1 = FO_MOVE
-          - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation

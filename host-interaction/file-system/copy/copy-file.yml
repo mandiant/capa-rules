@@ -12,6 +12,7 @@ rule:
       - File System::Copy File [C0045]
     examples:
       - Practical Malware Analysis Lab 01-01.exe_:0x401440
+      - 4F11BDB380DAFA2518053C6D20147A05:0x401434  # SHFileOperationA (FO_COPY)
   features:
     - or:
       - api: kernel32.CopyFile
@@ -24,10 +25,8 @@ rule:
       - basic block:
         - and:
           - number: 2 = FO_COPY
-          - or:
-            - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation
       - call:
         - and:
           - number: 2 = FO_COPY
-          - or:
-            - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation
