@@ -20,6 +20,7 @@ rule:
       - api: kernel32.GetDriveType
       - api: kernel32.GetLogicalDrives
       - api: kernel32.GetVolumeInformation
+      - api: kernel32.GetVolumeInformationByHandle
       - api: kernel32.GetVolumeNameForVolumeMountPoint
       - api: kernel32.GetVolumePathNamesForVolumeName
       - api: kernel32.GetLogicalDriveStrings
