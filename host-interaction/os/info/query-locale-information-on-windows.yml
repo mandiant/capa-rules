@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: query locale information on Windows
+    namespace: host-interaction/os/info
+    authors:
+      - moritz.raabe
+      - michael.hunhoff@mandiant.com
+    scopes:
+      static: instruction
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getlocaleinfoex
+    examples:
+      - 9879D201DC5ACA863F357184CD1F170E:0x10001B44
+      - 91A12A4CF437589BA70B1687F5ACAD19:0x447090
+  features:
+    - or:
+      - api: GetLocaleInfo
+      - api: GetLocaleInfoEx
