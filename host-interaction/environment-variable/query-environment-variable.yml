@@ -15,13 +15,21 @@ rule:
     examples:
       - Practical Malware Analysis Lab 14-02.exe_:0x401880
       - 0761142efbda6c4b1e801223de723578:0x65483490
+      - 91A12A4CF437589BA70B1687F5ACAD19:0x528547  # _dupenv_s
+      - E365E3E3FEBB8A71267B5CD64457744A00E2D61EDAFB7C98B205B729315E97DE:0x7057408D  # RtlQueryEnvironmentVariable_U
   features:
     - or:
       - api: kernel32.GetEnvironmentVariable
       - api: kernel32.GetEnvironmentStrings
       - api: kernel32.ExpandEnvironmentStrings
-      - api: msvcr90.getenv
-      - api: msvcrt.getenv
+      - api: ntdll.RtlQueryEnvironmentVariable
+      - api: ntdll.RtlQueryEnvironmentVariable_U
+      - api: getenv
+      - api: _wgetenv
+      - api: getenv_s
+      - api: _wgetenv_s
+      - api: _dupenv_s
+      - api: _wdupenv_s
       - api: System.Environment::GetEnvironmentVariable
       - api: System.Environment::GetEnvironmentVariables
       - api: System.Environment::ExpandEnvironmentVariables
