@@ -18,6 +18,7 @@ rule:
     examples:
       - Practical Malware Analysis Lab 01-01.dll_:0x10001010
       - 2B8BEC5BCB1777EAA155D832F7AFC797:0x405349  # IPv6
+      - 2C7D60F77812607DEC5085973FF76CEA:0x600005B  # SocketType.Stream and ProtocolType.Tcp
   features:
     - or:
       - and:
@@ -36,7 +37,6 @@ rule:
               - api: socket
               - api: ws2_32.socket
               - api: ws2_32.#23 = socket
-              - api: System.Net.Sockets.Socket::ctor
           - and:
             # WSA_FLAG_OVERLAPPED (1) can look like SOCK_STREAM on a datagram socket.
             - number: 6 = IPPROTO_TCP
@@ -44,4 +44,10 @@ rule:
               - api: ws2_32.WSASocket
               - api: ws2_32.#82 = WSASocketA
               - api: ws2_32.#83 = WSASocketW
+      - and:
+        # The two-argument constructor omits the address family.
+        # Require explicit TCP because zero is common elsewhere in the same .NET method.
+        - api: System.Net.Sockets.Socket::ctor
+        - number: 1 = SocketType.Stream
+        - number: 6 = ProtocolType.Tcp
       - property/read: System.Net.Sockets.TcpClient::Client
