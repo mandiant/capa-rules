@@ -1,0 +1,30 @@
+rule:
+  meta:
+    name: read process memory
+    namespace: host-interaction/process
+    authors:
+      - matthew.williams@mandiant.com
+      - "@_re_fox"
+      - michael.hunhoff@mandiant.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-readprocessmemory
+      - https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory
+    examples:
+      - 0596c4ea5aa8def47f22c85d75aaca95:0x1074E50  # ReadProcessMemory
+      - 0796f1c1ea0a142fc1eb7109a44c86cb:0x404DC0  # NtReadVirtualMemory
+  features:
+    - and:
+      - or:
+        - api: kernel32.ReadProcessMemory
+        - api: kernel32.Toolhelp32ReadProcessMemory
+        - api: ntdll.NtReadVirtualMemory
+        - api: ntdll.ZwReadVirtualMemory
+        - api: NtWow64ReadVirtualMemory64
+      - optional:
+        - or:
+          - api: kernel32.OpenProcess
+          - api: kernel32.VirtualQueryEx
+          - api: psapi.QueryWorkingSet
