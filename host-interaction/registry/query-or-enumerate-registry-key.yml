@@ -21,7 +21,7 @@ rule:
       - or:
         - api: advapi32.RegEnumKey
         - api: advapi32.RegEnumKeyEx
-        - api: advapi32.RegQueryInfoKeyA
+        - api: advapi32.RegQueryInfoKey
         - api: ZwQueryKey
         - api: ZwEnumerateKey
         - api: NtQueryKey
