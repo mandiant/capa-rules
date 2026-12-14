@@ -14,6 +14,7 @@ rule:
       - Discovery::File and Directory Discovery [E1083]
     examples:
       - 31600AD0D1A7EA615690DF111AE36C73:0x401284
+      - kernel32.dll_:0x7DD8AFB7  # RtlDoesFileExists_U
   features:
     - or:
       - basic block:
@@ -35,5 +36,6 @@ rule:
             - mnemonic: cmp
             - number: 2 = ERROR_FILE_NOT_FOUND
       - api: shlwapi.PathFileExists
+      - api: ntdll.RtlDoesFileExists_U
       - api: System.IO.File::Exists
       - property/read: System.IO.FileSystemInfo::Exists
