@@ -1,0 +1,22 @@
+rule:
+  meta:
+    name: monitor registry key changes
+    namespace: host-interaction/registry
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regnotifychangekeyvalue
+      - https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntnotifychangemultiplekeys
+    examples:
+      - 3583F7F97AB207BE7AB2EC0A507E2481:0x180004DC8  # RegNotifyChangeKeyValue
+      - kernel32.dll_:0x7DD95FEE  # NtNotifyChangeMultipleKeys
+  features:
+    - or:
+      - api: advapi32.RegNotifyChangeKeyValue
+      - api: NtNotifyChangeKey
+      - api: ZwNotifyChangeKey
+      - api: NtNotifyChangeMultipleKeys
+      - api: ZwNotifyChangeMultipleKeys
