@@ -9,6 +9,10 @@ rule:
       dynamic: call
     att&ck:
       - Discovery::File and Directory Discovery [T1083]
+    examples:
+      - 6A352C3E55E8AE5ED39DC1BE7FB964B1:0x10008DF0  # PathIsDirectoryW
+      - 1C444EBEBA24DCBA8628B7DFE5FEC7C6:0x600006B  # Directory.Exists
   features:
     - or:
+      - api: shlwapi.PathIsDirectory
       - api: System.IO.Directory::Exists
