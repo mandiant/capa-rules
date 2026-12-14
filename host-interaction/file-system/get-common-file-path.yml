@@ -16,13 +16,17 @@ rule:
     examples:
       - Practical Malware Analysis Lab 03-02.dll_:0x10003415
       - 972B219F18379907A045431303F4DA7D:0x404887
+      - 92D8EA10EA30E8B534334A1C9857A455:0x1400529E0  # GetSystemWindowsDirectory
+      - 2BF18D0403677378ADAD9001B1243211:0x405488  # getcwd
   features:
     - or:
       - api: kernel32.GetTempPath
       - api: kernel32.GetTempFileName
       - api: kernel32.GetSystemDirectory
       - api: kernel32.GetWindowsDirectory
+      - api: kernel32.GetSystemWindowsDirectory
       - api: kernel32.GetSystemWow64Directory
+      - api: kernel32.GetSystemWow64Directory2
       - api: GetAllUsersProfileDirectory
       - api: GetAppContainerFolderPath
       - api: GetCurrentDirectory
@@ -35,6 +39,9 @@ rule:
       - api: shell32.SHGetKnownFolderPath
       - api: shell32.SHGetSpecialFolderPath
       - api: shell32.SHGetSpecialFolderLocation
+      - api: getcwd
+      - api: _getcwd
+      - api: _wgetcwd
       - api: System.IO.Directory::GetCurrentDirectory
       - api: System.Environment::GetFolderPath
       - property/read: System.Environment::SystemDirectory
