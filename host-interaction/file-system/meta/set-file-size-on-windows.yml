@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: set file size on Windows
+    namespace: host-interaction/file-system/meta
+    authors:
+      - jakeperalta7
+      - Codex
+    scopes:
+      static: instruction
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setendoffile
+    examples:
+      - 3808F21E56DEDE99BC914D90AEABE47A:0x140004D8D
+      - e3a6fbbc9b315141da37e5abbae05bf20aa9f48d5f569c6353360f59a0315245:0x140001591
+  features:
+    - or:
+      - api: kernel32.SetEndOfFile
