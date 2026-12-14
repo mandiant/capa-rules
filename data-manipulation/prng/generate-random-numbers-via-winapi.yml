@@ -23,4 +23,4 @@ rule:
       - optional:
         - api: BCryptOpenAlgorithmProvider
         - api: BCryptCloseAlgorithmProvider
-        - api: CryptAquireContext
+        - api: CryptAcquireContext
