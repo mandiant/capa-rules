@@ -7,6 +7,10 @@ rule:
     scopes:
       static: function
       dynamic: call
+    examples:
+      - 2FD45662E3D0EC0077EA2FA66B6378F0:0x6000051
   features:
     - or:
       - api: System.IO.DriveInfo::GetDrives
+      - api: System.IO.Directory::GetLogicalDrives
+      - api: System.Environment::GetLogicalDrives
