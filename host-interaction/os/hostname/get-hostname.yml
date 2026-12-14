@@ -13,14 +13,19 @@ rule:
       - Discovery::System Information Discovery [T1082]
     mbc:
       - Discovery::System Information Discovery [E1082]
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.net.dns.gethostname
+      - https://learn.microsoft.com/en-us/dotnet/api/system.net.networkinformation.ipglobalproperties.hostname
     examples:
       - 9324D1A8AE37A36AE560C37448C9705A:0x4052A0
       - 7351f8a40c5450557b24622417fc478d:0x405438
+      - 2FD45662E3D0EC0077EA2FA66B6378F0:0x600007B  # Dns.GetHostName
   features:
     - or:
       - api: kernel32.GetComputerName
       - api: kernel32.GetComputerNameEx
       - api: GetComputerObjectName
-      - api: ws2_32.gethostname
       - api: gethostname
+      - api: System.Net.Dns::GetHostName
       - property/read: System.Environment::MachineName
+      - property/read: System.Net.NetworkInformation.IPGlobalProperties::HostName
