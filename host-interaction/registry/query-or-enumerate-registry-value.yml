@@ -16,6 +16,7 @@ rule:
     examples:
       - BFB9B5391A13D0AFD787E87AB90F14F5:0x13145B5A
       - Practical Malware Analysis Lab 03-02.dll_:0x100047AD
+      - 0a0882b8da225406cc838991b5f67d11.json.gz:(pid:1592,tid:1800,call:38)  # NtQueryMultipleValueKey
   features:
     - and:
       - optional:
@@ -27,8 +28,10 @@ rule:
         - api: advapi32.RegQueryValueEx
         - api: advapi32.RegQueryMultipleValues
         - api: ZwQueryValueKey
+        - api: ZwQueryMultipleValueKey
         - api: ZwEnumerateValueKey
         - api: NtQueryValueKey
+        - api: NtQueryMultipleValueKey
         - api: NtEnumerateValueKey
         - api: RtlQueryRegistryValues
         - api: SHGetValue
