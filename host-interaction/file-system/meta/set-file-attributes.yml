@@ -13,14 +13,20 @@ rule:
       - Defense Evasion::File and Directory Permissions Modification [T1222]
     mbc:
       - File System::Set File Attributes [C0050]
+    references:
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/ne-wdm-_file_information_class
     examples:
-      - 946A99F36A46D335DEC080D9A4371940:0x100015f0
-      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4028B6
+      - 946A99F36A46D335DEC080D9A4371940:0x100016EB
+      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x402951
   features:
     - or:
       - api: kernel32.SetFileAttributes
-      - api: ZwSetInformationFile
-      - api: NtSetInformationFile
+      - and:
+        # Other classes can change the file position or rename the file.
+        - or:
+          - api: ZwSetInformationFile
+          - api: NtSetInformationFile
+        - number: 4 = FileBasicInformation
       - api: System.IO.File::SetAttributes
       - api: System.IO.File::SetCreationTime
       - api: System.IO.File::SetCreationTimeUtc
