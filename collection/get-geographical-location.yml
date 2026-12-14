@@ -7,16 +7,23 @@ rule:
       - moritz.raabe
       - michael.hunhoff@mandiant.com
     scopes:
-      static: function
+      static: basic block
       dynamic: call
     att&ck:
       - Discovery::System Location Discovery [T1614]
     examples:
-      - 9879D201DC5ACA863F357184CD1F170E:0x10001A99
+      - 9ff8e68343cc29c1036650fc153e69f7:0x48352C  # country code
+      - fb690a23b66d4f90dac83f1b4d6dec0074aff68d6ef62c2613120bd4d17cfbdd:0x14007EC10  # GetUserGeoID
   features:
     - or:
-      - api: GetLocaleInfo
-      - api: GetLocaleInfoEx
+      # Locale queries also retrieve language names, code pages and formatting preferences.
+      - and:
+        - match: query locale information on Windows
+        - or:
+          - number: 0x5A = LOCALE_SISO3166CTRYNAME
+          - number: 0x5B = LOCALE_IGEOID
+          - number: 0x1002 = LOCALE_SENGLISHCOUNTRYNAME
+          - number: 0x80001002 = LOCALE_SENGLISHCOUNTRYNAME | LOCALE_NOUSEROVERRIDE
       - api: kernel32.GetUserGeoID
       - api: kernel32.GetGeoInfo
       # strings part of requests or parsed from response
