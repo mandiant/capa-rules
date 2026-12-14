@@ -10,6 +10,7 @@ rule:
     examples:
       - 493167E85E45363D09495D0841C30648:0x401000
       - 5f66b82558ca92e54e77f216ef4c066c:0x44580A
+      - 1195D0D18BE9362FB8DD9E1738404C9D:0x404180  # PEB->OSMajorVersion
   features:
     - or:
       - api: RtlGetVersion
@@ -20,18 +21,19 @@ rule:
       - api: VerSetConditionMask
       - api: RtlGetNtVersionNumbers
       - api: GetProductInfo
-      - and:
-        - match: PEB access
-        - or:
-          - and:
-            - arch: i386
-            - or:
-              - offset: 0xA4 = PEB->OSMajorVersion
-              - offset: 0xA8 = PEB->OSMinorVersion
-              - offset: 0xAC = PEB->OSBuildNumber
-          - and:
-            - arch: amd64
-            - or:
-              - offset: 0x118 = PEB->OSMajorVersion
-              - offset: 0x11C = PEB->OSMinorVersion
-              - offset: 0x120 = PEB->OSBuildNumber
+      - basic block:
+        - and:
+          - match: PEB access
+          - or:
+            - and:
+              - arch: i386
+              - or:
+                - offset: 0xA4 = PEB->OSMajorVersion
+                - offset: 0xA8 = PEB->OSMinorVersion
+                - offset: 0xAC = PEB->OSBuildNumber
+            - and:
+              - arch: amd64
+              - or:
+                - offset: 0x118 = PEB->OSMajorVersion
+                - offset: 0x11C = PEB->OSMinorVersion
+                - offset: 0x120 = PEB->OSBuildNumber
