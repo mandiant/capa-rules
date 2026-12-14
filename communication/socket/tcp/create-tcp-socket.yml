@@ -17,20 +17,31 @@ rule:
       - https://man7.org/linux/man-pages/man2/socket.2.html
     examples:
       - Practical Malware Analysis Lab 01-01.dll_:0x10001010
+      - 2B8BEC5BCB1777EAA155D832F7AFC797:0x405349  # IPv6
   features:
     - or:
       - and:
-        - or:
-          - number: 0 = protocol (default)
-          - number: 6 = IPPROTO_TCP
         - number: 1 = SOCK_STREAM
-        - number: 2 = AF_INET
         - or:
-          - api: socket
-          - api: ws2_32.socket
-          - api: ws2_32.#23 = socket
-          - api: ws2_32.WSASocket
-          - api: ws2_32.#82 = WSASocketA
-          - api: ws2_32.#83 = WSASocketW
-          - api: System.Net.Sockets.Socket::ctor
+          - number: 2 = AF_INET
+          - and:
+            - os: windows
+            - number: 23 = AF_INET6
+        - or:
+          - and:
+            - or:
+              - number: 0 = protocol (default)
+              - number: 6 = IPPROTO_TCP
+            - or:
+              - api: socket
+              - api: ws2_32.socket
+              - api: ws2_32.#23 = socket
+              - api: System.Net.Sockets.Socket::ctor
+          - and:
+            # WSA_FLAG_OVERLAPPED (1) can look like SOCK_STREAM on a datagram socket.
+            - number: 6 = IPPROTO_TCP
+            - or:
+              - api: ws2_32.WSASocket
+              - api: ws2_32.#82 = WSASocketA
+              - api: ws2_32.#83 = WSASocketW
       - property/read: System.Net.Sockets.TcpClient::Client
