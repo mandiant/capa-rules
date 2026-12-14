@@ -5,6 +5,7 @@ rule:
     authors:
       - moritz.raabe@mandiant.com
       - anushka.virgaonkar@mandiant.com
+    description: Retrieve or parse a command line. Runtime startup code can also do this.
     scopes:
       static: function
       dynamic: call
@@ -12,6 +13,8 @@ rule:
       - Execution::Command and Scripting Interpreter [T1059]
     mbc:
       - Execution::Command and Scripting Interpreter [E1059]
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.environment.commandline
     examples:
       - e5369ac309f1be6d77afeeb3edab0ed8:0x402760
   features:
@@ -19,3 +22,4 @@ rule:
       - api: GetCommandLine
       - api: CommandLineToArgv
       - api: System.Environment::GetCommandLineArgs
+      - property/read: System.Environment::CommandLine
