@@ -12,15 +12,29 @@ rule:
       - File System::Get File Attributes [C0049]
     examples:
       - 03B236B23B1EC37C663527C1F53AF3FE:0x180019824
-      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4028B6
-      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4029E0
+      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40292F  # ZwQueryInformationFile
+      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x402B25  # ZwQueryDirectoryFile
+      - 0796F1C1EA0A142FC1EB7109A44C86CB:0x40124C  # GetFileAttributesEx
   features:
     - or:
       - api: kernel32.GetFileAttributes
+      - api: kernel32.GetFileAttributesEx
+      - api: ZwQueryAttributesFile
+      - api: NtQueryAttributesFile
+      - api: ZwQueryFullAttributesFile
+      - api: NtQueryFullAttributesFile
       - api: ZwQueryDirectoryFile
-      - api: ZwQueryInformationFile
       - api: NtQueryDirectoryFile
-      - api: NtQueryInformationFile
+      - and:
+        - or:
+          - api: ZwQueryInformationFile
+          - api: NtQueryInformationFile
+        # These information classes return the FileAttributes field.
+        - or:
+          - number: 4 = FileBasicInformation
+          - number: 18 = FileAllInformation
+          - number: 34 = FileNetworkOpenInformation
+          - number: 35 = FileAttributeTagInformation
       - api: System.IO.File::GetAttributes
       - api: System.IO.File::GetCreationTime
       - api: System.IO.File::GetCreationTimeUtc
