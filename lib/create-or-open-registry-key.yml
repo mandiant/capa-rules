@@ -11,6 +11,10 @@ rule:
     mbc:
       - Operating System::Registry::Create Registry Key [C0036.004]
       - Operating System::Registry::Open Registry Key [C0036.003]
+    references:
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeyex
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwopenkeytransactedex
+      - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-zwcreatekeytransacted
     examples:
       - Practical Malware Analysis Lab 03-02.dll_:0x10004706
       - Practical Malware Analysis Lab 11-01.exe_:0x401000
@@ -18,6 +22,7 @@ rule:
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4045F2
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40433E
       - 692f7fd6d198e804d6af98eb9e390d61:0x6000003
+      - kernel32.dll_:0x7DD72295  # NtOpenKeyEx
   features:
     - or:
       - api: advapi32.RegOpenKey
@@ -35,7 +40,11 @@ rule:
       - api: ZwOpenKeyTransactedEx
       - api: ZwCreateKeyTransacted
       - api: NtOpenKey
+      - api: NtOpenKeyEx
       - api: NtCreateKey
+      - api: NtOpenKeyTransacted
+      - api: NtOpenKeyTransactedEx
+      - api: NtCreateKeyTransacted
       - api: SHRegOpenUSKey
       - api: SHRegCreateUSKey
       - api: RtlCreateRegistryKey
