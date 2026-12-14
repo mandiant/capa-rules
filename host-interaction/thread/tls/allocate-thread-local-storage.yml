@@ -10,7 +10,7 @@ rule:
     mbc:
       - Process::Allocate Thread Local Storage [C0040]
     examples:
-      - 03B236B23B1EC37C663527C1F53AF3FE:0x18000ADF6
+      - 03B236B23B1EC37C663527C1F53AF3FE:0x18000AD10  # TlsAlloc at 0x18000ADF6
   features:
     - or:
       - api: kernel32.TlsAlloc
