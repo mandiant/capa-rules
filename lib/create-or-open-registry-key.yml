@@ -6,18 +6,19 @@ rule:
       - anushka.virgaonkar@mandiant.com
     lib: true
     scopes:
-      static: basic block
+      static: instruction
       dynamic: call
     mbc:
       - Operating System::Registry::Create Registry Key [C0036.004]
       - Operating System::Registry::Open Registry Key [C0036.003]
     examples:
-      - Practical Malware Analysis Lab 03-02.dll_:0x10004706
-      - Practical Malware Analysis Lab 11-01.exe_:0x401000
-      - 493167E85E45363D09495D0841C30648:0x404D60
-      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4045F2
-      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40433E
-      - 692f7fd6d198e804d6af98eb9e390d61:0x6000003
+      - Practical Malware Analysis Lab 03-02.dll_:0x10004755
+      - Practical Malware Analysis Lab 11-01.exe_:0x401021
+      - 493167E85E45363D09495D0841C30648:0x404DEF
+      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x404712
+      - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x4044BD
+      - 692f7fd6d198e804d6af98eb9e390d61:0x6000003  # IL_0026
+      - kernel32.dll_:0x7DD7229B  # NtOpenKeyEx
   features:
     - or:
       - api: advapi32.RegOpenKey
@@ -35,7 +36,11 @@ rule:
       - api: ZwOpenKeyTransactedEx
       - api: ZwCreateKeyTransacted
       - api: NtOpenKey
+      - api: NtOpenKeyEx
       - api: NtCreateKey
+      - api: NtOpenKeyTransacted
+      - api: NtOpenKeyTransactedEx
+      - api: NtCreateKeyTransacted
       - api: SHRegOpenUSKey
       - api: SHRegCreateUSKey
       - api: RtlCreateRegistryKey
