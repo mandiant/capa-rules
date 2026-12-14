@@ -12,15 +12,19 @@ rule:
       - File System::Get File Attributes [C0049]
     references:
       - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/ne-wdm-_file_information_class
+      - https://learn.microsoft.com/en-us/windows/win32/api/fileapi/ns-fileapi-by_handle_file_information
     examples:
       - 03B236B23B1EC37C663527C1F53AF3FE:0x180019824
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40292F  # ZwQueryInformationFile
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x402B25  # ZwQueryDirectoryFile
       - 0796F1C1EA0A142FC1EB7109A44C86CB:0x40124C  # GetFileAttributesEx
+      - 44BAD2E2A9E387B86870F009D01833EA4618D2A7CDA5F64FA84A19F3BDF4EFAF:0x140002760  # GetFileInformationByHandle
   features:
     - or:
       - api: kernel32.GetFileAttributes
       - api: kernel32.GetFileAttributesEx
+      # The Ex variant returns different fields depending on its information class.
+      - api: kernel32.GetFileInformationByHandle
       - api: ZwQueryAttributesFile
       - api: NtQueryAttributesFile
       - api: ZwQueryFullAttributesFile
