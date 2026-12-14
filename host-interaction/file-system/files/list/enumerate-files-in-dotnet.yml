@@ -12,14 +12,18 @@ rule:
       - Discovery::File and Directory Discovery [T1083]
     mbc:
       - Discovery::File and Directory Discovery [E1083]
-    references:
-      - https://github.com/hfiref0x/TDL/blob/cc4b46ae1c939b14a22a734a727b163f873a41b
+    examples:
+      - 1C444EBEBA24DCBA8628B7DFE5FEC7C6:0x600002B  # DirectoryInfo.GetFiles
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000095  # Directory.GetFiles and Directory.GetDirectories
   features:
     - or:
       - api: System.IO.DirectoryInfo::GetFiles
       - api: System.IO.DirectoryInfo::EnumerateFiles
       - api: System.IO.Directory::GetFiles
       - api: System.IO.Directory::EnumerateFiles
+      - api: System.IO.DirectoryInfo::GetFileSystemInfos
+      - api: System.IO.DirectoryInfo::EnumerateFileSystemInfos
+      - api: System.IO.Directory::GetFileSystemEntries
       - api: System.IO.Directory::EnumerateFileSystemEntries
       - api: System.IO.DirectoryInfo::GetDirectories
       - api: System.IO.DirectoryInfo::EnumerateDirectories
