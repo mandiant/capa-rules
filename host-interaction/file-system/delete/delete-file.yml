@@ -10,12 +10,15 @@ rule:
       dynamic: span of calls
     mbc:
       - File System::Delete File [C0047]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/shellapi/ns-shellapi-shfileopstructw
     examples:
       - 946A99F36A46D335DEC080D9A4371940:0x100015F0
       # MoveFileEx
       - 31600AD0D1A7EA615690DF111AE36C73:0x401A15
       # NtDeleteFile
       - 563653399B82CD443F120ECEFF836EA3678D4CF11D9B351BB737573C2D856299:0x140001E04
+      - 55D77AB16377A8A314982F723FCC6FAE:0x4653C5  # SHFileOperationW (FO_DELETE)
   features:
     - or:
       - api: kernel32.DeleteFile
@@ -30,8 +33,7 @@ rule:
       - basic block:
         - and:
           - number: 3 = FO_DELETE
-          - or:
-            - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation
       - basic block:
         - and:
           - number: 4 = MOVEFILE_DELAY_UNTIL_REBOOT
@@ -41,8 +43,7 @@ rule:
       - call:
         - and:
           - number: 3 = FO_DELETE
-          - or:
-            - api: kernel32.SHFileOperation
+          - api: shell32.SHFileOperation
       - call:
         - and:
           - number: 4 = MOVEFILE_DELAY_UNTIL_REBOOT
