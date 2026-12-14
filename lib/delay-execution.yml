@@ -4,6 +4,7 @@ rule:
     authors:
       - michael.hunhoff@mandiant.com
       - "@ramen0x3f"
+    description: Sleep or wait for an object. A zero timeout can return immediately.
     lib: true
     scopes:
       static: basic block
@@ -13,9 +14,12 @@ rule:
     references:
       - https://docs.microsoft.com/en-us/windows/win32/sync/wait-functions
       - https://github.com/LordNoteworthy/al-khaser/blob/master/al-khaser/TimingAttacks/timing.cpp
+      - https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread.sleep
+      - https://man7.org/linux/man-pages/man2/nanosleep.2.html
     examples:
       - al-khaser_x86.exe_:0x449770
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x402FA6
+      - E842958188274D5FFEE7FBEFFB803B2E:0x6000001  # Thread.Sleep
   features:
     - or:
       - and:
@@ -28,7 +32,6 @@ rule:
           - api: kernel32.WaitForSingleObjectEx
           - api: kernel32.WaitForMultipleObjects
           - api: kernel32.WaitForMultipleObjectsEx
-          - api: kernel32.RegisterWaitForSingleObject
           - api: WaitOnAddress
           - api: user32.MsgWaitForMultipleObjects
           - api: user32.MsgWaitForMultipleObjectsEx
@@ -42,3 +45,5 @@ rule:
         - or:
           - api: sleep
           - api: usleep
+          - api: nanosleep
+      - api: System.Threading.Thread::Sleep
