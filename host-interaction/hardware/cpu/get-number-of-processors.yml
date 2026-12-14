@@ -14,17 +14,19 @@ rule:
       - https://github.com/LordNoteworthy/al-khaser/blob/bed03d2f849d9060c68f8d5905bd204d0cb3f593/al-khaser/AntiVM/Generic.cpp#L361
     examples:
       - al-khaser_x86.exe_:0x432CB0
+      - 08AC667C65D36D6542917655571E61C8:0x4013F5
   features:
     - or:
-      - and:
-        - match: PEB access
-        - or:
-          - and:
-            - arch: i386
-            - number: 0x64 = PEB->NumberOfProcessors
-          - and:
-            - arch: amd64
-            - number: 0xB8 = PEB->NumberOfProcessors
+      - basic block:
+        - and:
+          - characteristic: peb access
+          - or:
+            - and:
+              - arch: i386
+              - offset: 0x64 = PEB->NumberOfProcessors
+            - and:
+              - arch: amd64
+              - offset: 0xB8 = PEB->NumberOfProcessors
       - and:
         - or:
           - api: GetSystemInfo
