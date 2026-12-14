@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: enumerate hard links on Windows
+    namespace: host-interaction/file-system/files/list
+    authors:
+      - moritz.raabe@mandiant.com
+      - anushka.virgaonkar@mandiant.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 7F15B1A47BBE031334E23653879E9661F4B8CDE80C307548328FDD3AED87CA46:0x101120A
+  features:
+    - and:
+      - or:
+        - api: kernel32.FindFirstFileName
+        - api: kernel32.FindFirstFileNameTransacted
+      - api: kernel32.FindNextFileName
+      - optional:
+        - api: kernel32.FindClose
+        - match: contain loop
