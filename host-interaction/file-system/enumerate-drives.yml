@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: enumerate drives
+    namespace: host-interaction/file-system
+    authors:
+      - michael.hunhoff@mandiant.com
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.io.driveinfo.getdrives
+      - https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.getlogicaldrives
+      - https://learn.microsoft.com/en-us/dotnet/api/system.environment.getlogicaldrives
+    examples:
+      - 2FD45662E3D0EC0077EA2FA66B6378F0:0x6000051
+  features:
+    - or:
+      - api: System.IO.DriveInfo::GetDrives
+      - api: System.IO.Directory::GetLogicalDrives
+      - api: System.Environment::GetLogicalDrives
