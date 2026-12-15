@@ -1,0 +1,41 @@
+rule:
+  meta:
+    name: look up contact by phone number in .NET on Android
+    namespace: collection/contacts
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x600003E
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - property/read: Android.Provider.ContactsContract/PhoneLookup::ContentFilterUri
+      - api: Android.Content.ContentResolver::Query
+      - optional:
+        - description: phone lookup column in the query or cursor lookup
+        - or:
+          - string: "display_name"
+            description: name shown for the contact
+          - string: "number"
+            description: phone number as stored for the contact
+          - string: "normalized_number"
+            description: phone number in E.164 format
+          - string: "lookup"
+            description: key used to build the contact lookup URI
+          - string: "type"
+            description: phone number type, such as home or mobile
+          - string: "label"
+            description: custom label for the phone number
+          - string: "photo_uri"
+            description: URI of the contact photo
+          - string: "photo_thumb_uri"
+            description: URI of the contact photo thumbnail
+      - optional:
+        - api: Android.Net.Uri::WithAppendedPath
+        - api: Android.Database.ICursor::GetColumnIndex
+        - api: Android.Database.ICursor::GetColumnIndexOrThrow
+        - api: Android.Database.ICursor::GetString
