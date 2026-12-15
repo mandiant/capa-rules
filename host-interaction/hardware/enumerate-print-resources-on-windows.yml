@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: enumerate print resources on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    description: Enumerate printers, print servers, domains or print providers according to the requested flags.
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/printdocs/enumprinters
+    examples:
+      - 648FC498110B11B4313A47A776E6BA40:0x54F778
+  features:
+    - or:
+      - api: winspool.EnumPrinters
