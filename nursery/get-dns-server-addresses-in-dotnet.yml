@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: get DNS server addresses in .NET
+    namespace: host-interaction/network/address
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.net.networkinformation.ipinterfaceproperties.dnsaddresses
+    examples:
+      - 1749C96CC1A4BEB9AD4D6E037E40902FAC31042FA40152F1D3794F49ED1A2B5C:0x600033F
+  features:
+    - or:
+      - property/read: System.Net.NetworkInformation.IPInterfaceProperties::DnsAddresses
