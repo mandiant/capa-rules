@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: set up window station and desktop
+    namespace: host-interaction/gui/window-station
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 5789181CBA467FA940CDCE809B88B9BF7E0E9D4E079E32A68D2B911A8CC47DA9:0x408680
+  features:
+    - and:
+      - api: user32.CreateWindowStation
+      - api: user32.SetProcessWindowStation
+      - or:
+        - api: user32.CreateDesktop
+        - api: user32.CreateDesktopEx
+      - optional:
+        - api: user32.SetThreadDesktop
