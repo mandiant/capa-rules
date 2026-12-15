@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: query user account information on Windows
+    namespace: host-interaction/accounts
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::Account Discovery [T1087]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/lmaccess/nf-lmaccess-netusergetinfo
+    examples:
+      - 883BF161937F8DC6E766B07000110254:0x409420
+  features:
+    - or:
+      - api: netapi32.NetUserGetInfo
