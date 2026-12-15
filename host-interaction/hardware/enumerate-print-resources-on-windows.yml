@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: enumerate print resources on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - wballenthin@hex-rays.com
+    description: Enumerate printers, print servers, domains or print providers according to the requested flags.
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 648FC498110B11B4313A47A776E6BA40:0x54F806
+  features:
+    - and:
+      - os: windows
+      - api: winspool.EnumPrinters
