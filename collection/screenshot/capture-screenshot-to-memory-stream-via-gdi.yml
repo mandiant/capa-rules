@@ -1,0 +1,30 @@
+rule:
+  meta:
+    name: capture screenshot to memory stream via GDI+
+    namespace: collection/screenshot
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    att&ck:
+      - Collection::Screen Capture [T1113]
+    mbc:
+      - Collection::Screen Capture::WinAPI [E1113.m01]
+    examples:
+      - 9879D201DC5ACA863F357184CD1F170E:0x1000217E
+      - 112F9F0E8D349858A80DD8C14190E620:0x47C25D
+  features:
+    - and:
+      - or:
+        - api: user32.GetDesktopWindow
+        - api: user32.GetSystemMetrics
+      - or:
+        - api: user32.GetDC
+        - api: user32.GetWindowDC
+      - api: gdi32.CreateCompatibleDC
+      - or:
+        - api: gdi32.BitBlt
+        - api: gdi32.StretchBlt
+      - api: ole32.CreateStreamOnHGlobal
+      - api: gdiplus.GdipSaveImageToStream
