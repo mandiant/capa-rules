@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: enumerate audio input devices on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/nf-mmeapi-waveingetnumdevs
+      - https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/nf-mmeapi-waveingetdevcapsw
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x434E47
+  features:
+    - and:
+      - api: winmm.waveInGetNumDevs
+      - api: winmm.waveInGetDevCaps
