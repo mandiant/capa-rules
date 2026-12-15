@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: disconnect or log off Windows session
+    namespace: host-interaction/session
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession
+      - https://learn.microsoft.com/en-us/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession
+    examples:
+      - E5369AC309F1BE6D77AFEEB3EDAB0ED8:0x401950
+  features:
+    - or:
+      - api: wtsapi32.WTSDisconnectSession
+      - api: wtsapi32.WTSLogoffSession
