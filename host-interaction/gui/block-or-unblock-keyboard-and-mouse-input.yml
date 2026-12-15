@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: block or unblock keyboard and mouse input
+    namespace: host-interaction/gui
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-blockinput
+    examples:
+      - 92D8EA10EA30E8B534334A1C9857A455:0x140013C30
+  features:
+    - or:
+      - api: user32.BlockInput
