@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: enumerate active RAS connections
+    namespace: host-interaction/network
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 477743976643213D96B66ED5041A3B12:0x40C830
+  features:
+    - or:
+      - api: rasapi32.RasEnumConnections
