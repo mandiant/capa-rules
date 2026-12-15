@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: enumerate system certificate stores on Windows
+    namespace: host-interaction/certificate
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-certenumsystemstore
+    examples:
+      - 3BBDF04C25FCD9876733EAA9163B3ED64D81396E7414619758D9376EDF4C103E:0x100113C1
+  features:
+    - or:
+      - api: crypt32.CertEnumSystemStore
