@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: query video capture driver
+    namespace: host-interaction/hardware
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x4835F4
+  features:
+    - or:
+      - api: avicap32.capGetDriverDescription
