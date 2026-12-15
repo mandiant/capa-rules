@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: create anonymous pipe via POSIX API
+    namespace: communication/named-pipe/create
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    mbc:
+      - Communication::Interprocess Communication::Create Pipe [C0003.001]
+    references:
+      - https://man7.org/linux/man-pages/man2/pipe.2.html
+    examples:
+      - 7351F8A40C5450557B24622417FC478D:0x406549
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: pipe
+        - api: pipe2
