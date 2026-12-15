@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: query domain or workgroup membership on Windows
+    namespace: host-interaction/network/domain
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    examples:
+      - 3808F21E56DEDE99BC914D90AEABE47A:0x140006594
+      - fb7ade52dc5a1d6128b9c217114a46d0089147610f99f5122face29e429a1e74.json.gz:(pid:2020,tid:5380,call:379)
+  features:
+    - or:
+      - api: netapi32.NetGetJoinInformation
