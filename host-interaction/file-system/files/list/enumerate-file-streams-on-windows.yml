@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: enumerate file streams on Windows
+    namespace: host-interaction/file-system/files/list
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirststreamw
+      - https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findnextstreamw
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x482C20
+  features:
+    - and:
+      - or:
+        - api: kernel32.FindFirstStream
+        - api: kernel32.FindFirstStreamTransacted
+      - api: kernel32.FindNextStream
