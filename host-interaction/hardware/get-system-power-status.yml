@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: get system power status
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getsystempowerstatus
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x483204
+  features:
+    - or:
+      - api: kernel32.GetSystemPowerStatus
