@@ -1,0 +1,27 @@
+rule:
+  meta:
+    name: draw current mouse cursor on bitmap
+    namespace: host-interaction/gui
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getcursorinfo
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-geticoninfo
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-drawiconex
+    examples:
+      - CCBF7CBA35BAB56563C0FBE4237FDC41:0x40A520
+      - 112F9F0E8D349858A80DD8C14190E620:0x47AEB3
+  features:
+    - and:
+      - api: user32.GetCursorInfo
+      - api: user32.GetIconInfo
+      - or:
+        - api: user32.DrawIcon
+        - api: user32.DrawIconEx
+      - api: gdi32.CreateCompatibleDC
+      - or:
+        - api: gdi32.CreateCompatibleBitmap
+        - api: gdi32.CreateDIBSection
