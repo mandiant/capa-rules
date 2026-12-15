@@ -7,10 +7,11 @@ rule:
       - anushka.virgaonkar@mandiant.com
     scopes:
       static: function
-      dynamic: unsupported  # requires property features
+      dynamic: call
     att&ck:
       - Discovery::System Information Discovery [T1082]
     references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getactiveprocessorcount
       - https://github.com/LordNoteworthy/al-khaser/blob/bed03d2f849d9060c68f8d5905bd204d0cb3f593/al-khaser/AntiVM/Generic.cpp#L361
     examples:
       - al-khaser_x86.exe_:0x432CB0
@@ -38,4 +39,5 @@ rule:
           - and:
             - arch: amd64
             - operand[1].offset: 0x20 = SYSTEM_INFO.dwNumberOfProcessors
+      - api: kernel32.GetActiveProcessorCount
       - property/read: System.Environment::ProcessorCount
