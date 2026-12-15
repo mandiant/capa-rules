@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: create symbolic link via POSIX API
+    namespace: host-interaction/file-system/create
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/symlink.2.html
+    examples:
+      - BF7A9C8BDFA6D47E01AD2B056264ACC3FD90CF43FE0ED8DEEC93AB46B47D76CB:0x804BC50
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: symlink
+        - api: symlinkat
