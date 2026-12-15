@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: resolve proxy for URL via WinHTTP
+    namespace: communication/http
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurl
+      - https://learn.microsoft.com/en-us/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurlex
+    examples:
+      - 648FC498110B11B4313A47A776E6BA40:0x64D78C
+  features:
+    - or:
+      - api: winhttp.WinHttpGetProxyForUrl
+      - api: winhttp.WinHttpGetProxyForUrlEx
