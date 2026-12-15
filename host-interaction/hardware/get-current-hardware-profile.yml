@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: get current hardware profile
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Information Discovery [T1082]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getcurrenthwprofilew
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x481D64
+  features:
+    - or:
+      - api: advapi32.GetCurrentHwProfile
