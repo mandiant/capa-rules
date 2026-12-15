@@ -1,0 +1,23 @@
+rule:
+  meta:
+    name: insert contact in .NET on Android
+    namespace: host-interaction/contacts
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/android.provider.contactscontract.rawcontacts.contenturi
+      - https://learn.microsoft.com/en-us/dotnet/api/android.content.contentprovideroperation.newinsert
+      - https://learn.microsoft.com/en-us/dotnet/api/android.content.contentresolver.applybatch
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000090
+  features:
+    - and:
+      - property/read: Android.Provider.ContactsContract/RawContacts::ContentUri
+      - or:
+        - api: Android.Content.ContentResolver::Insert
+        - and:
+          - api: Android.Content.ContentProviderOperation::NewInsert
+          - api: Android.Content.ContentResolver::ApplyBatch
