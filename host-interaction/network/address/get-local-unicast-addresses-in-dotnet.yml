@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: get local unicast addresses in .NET
+    namespace: host-interaction/network/address
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    examples:
+      - AEFAE71BCA4BBAA2C013DDF040D797628C8D3DA7346108C12735239A86FDFA71:0x600007A
+  features:
+    - and:
+      - format: dotnet
+      - property/read: System.Net.NetworkInformation.IPInterfaceProperties::UnicastAddresses
+      - optional:
+        - api: System.Net.NetworkInformation.NetworkInterface::GetIPProperties
