@@ -1,0 +1,24 @@
+rule:
+  meta:
+    name: log accessibility event text to file in .NET on Android
+    namespace: collection/accessibility
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://developer.android.com/reference/android/view/accessibility/AccessibilityRecord#getText()
+      - https://learn.microsoft.com/en-us/dotnet/api/system.io.file.appendtext
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000034
+  features:
+    - and:
+      - property/read: Android.Views.Accessibility.AccessibilityRecord::Text
+      - or:
+        - api: System.IO.File::AppendAllText
+        - and:
+          - api: System.IO.File::AppendText
+          - or:
+            - api: System.IO.TextWriter::Write
+            - api: System.IO.TextWriter::WriteLine
