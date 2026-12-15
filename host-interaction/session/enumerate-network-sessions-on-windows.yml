@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: enumerate network sessions on Windows
+    namespace: host-interaction/session
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Network Connections Discovery [T1049]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/lmshare/nf-lmshare-netsessionenum
+    examples:
+      - 5F66B82558CA92E54E77F216EF4C066C:0x45A322
+  features:
+    - or:
+      - api: netapi32.NetSessionEnum
