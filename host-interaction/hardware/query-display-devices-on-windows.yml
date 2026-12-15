@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: query display devices on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumdisplaydevicesw
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x47B14C
+  features:
+    - or:
+      - api: user32.EnumDisplayDevices
