@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: write to syslog
+    namespace: host-interaction/log
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - B5F0524E69B3A3CF636C7AC366CA57BF5E3A8FDC8A9F01CAF196C611A7918A87:0x8071A30
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: syslog
+        - api: vsyslog
+        - api: __syslog_chk
+        - api: __vsyslog_chk
