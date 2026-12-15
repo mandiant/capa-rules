@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: synthesize keyboard or mouse input on Windows
+    namespace: host-interaction/gui
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x47C64A
+  features:
+    - or:
+      - api: user32.SendInput
+      - api: user32.mouse_event
+      - api: user32.keybd_event
