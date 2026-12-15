@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: enumerate audio input devices on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x434E47
+  features:
+    - and:
+      - api: winmm.waveInGetNumDevs
+      - api: winmm.waveInGetDevCaps
