@@ -10,10 +10,17 @@ rule:
       dynamic: span of calls
     att&ck:
       - Discovery::System Information Discovery [T1082]
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformation
+      - https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformationex
     examples:
       - BFB9B5391A13D0AFD787E87AB90F14F5:0x13145B5A
+      - 5FBBFEED28B258C42E0CFEB16718B31C:0x47B361  # GetLogicalProcessorInformation
+      - 684CC28E6A7FBD12F23DBC563F06306555EBB870BD727AD60839D4FF26E7F3B2:0x140011370  # GetLogicalProcessorInformationEx
   features:
     - or:
+      - api: kernel32.GetLogicalProcessorInformation
+      - api: kernel32.GetLogicalProcessorInformationEx
       - and:
         - os: windows
         - match: query or enumerate registry value
