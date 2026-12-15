@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: read Windows performance counter
+    namespace: host-interaction/os
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - D71CD578B981E5777E2745C6E3F436173358E5CE97D2C0EF27ED34D330CB08C9:0x600006A
+  features:
+    - or:
+      - and:
+        - api: pdh.PdhCollectQueryData
+        - api: pdh.PdhGetFormattedCounterValue
+      - api: System.Diagnostics.PerformanceCounter::NextValue
