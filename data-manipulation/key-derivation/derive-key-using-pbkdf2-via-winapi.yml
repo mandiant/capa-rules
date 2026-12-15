@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: derive key using PBKDF2 via WinAPI
+    namespace: data-manipulation/key-derivation
+    authors:
+      - wballenthin@hex-rays.com
+    description: >-
+      BCryptDeriveKeyPBKDF2 derives a key from a password and salt using
+      the Windows Cryptography API: Next Generation (CNG).
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x4F1370
+  features:
+    - and:
+      - os: windows
+      - api: bcrypt.BCryptDeriveKeyPBKDF2
+      - optional:
+        - api: bcrypt.BCryptOpenAlgorithmProvider
+        - api: bcrypt.BCryptCloseAlgorithmProvider
