@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: configure accessibility event types in .NET on Android
+    namespace: host-interaction/gui/accessibility
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/android.accessibilityservices.accessibilityserviceinfo.eventtypes
+      - https://learn.microsoft.com/en-us/dotnet/api/android.accessibilityservices.accessibilityservice.setserviceinfo
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000032
+  features:
+    - and:
+      - property/write: Android.AccessibilityServices.AccessibilityServiceInfo::EventTypes
+      - api: Android.AccessibilityServices.AccessibilityService::SetServiceInfo
