@@ -1,0 +1,24 @@
+rule:
+  meta:
+    name: capture screenshot with cursor in .NET
+    namespace: collection/screenshot
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    att&ck:
+      - Collection::Screen Capture [T1113]
+    examples:
+      - 387F15043F0198FD3A637B0758C2B6DDE9EAD795C3ED70803426FC355731B173:0x6000035
+      - 7F4BA9FC95B30BAF8922A6933A4FF1C6A7FEF41FAE487BB31014C4963357770F:0x60000A0
+  features:
+    - and:
+      - format: dotnet
+      - match: capture screenshot
+      - or:
+        - property/read: System.Windows.Forms.Cursor::Position
+        - api: user32.GetCursorInfo
+      - or:
+        - api: System.Windows.Forms.Cursor::Draw
+        - api: System.Windows.Forms.Cursor::DrawStretched
