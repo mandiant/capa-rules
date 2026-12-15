@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: set volume label on Windows
+    namespace: host-interaction/hardware/storage
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setvolumelabelw
+    examples:
+      - 55D77AB16377A8A314982F723FCC6FAE:0x46B50B
+  features:
+    - or:
+      - api: kernel32.SetVolumeLabel
