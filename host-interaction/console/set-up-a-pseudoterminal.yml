@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: set up a pseudoterminal
+    namespace: host-interaction/console
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 34DBC85ED0386E024C724C7969E8D0FF0FF0B1882508EA259C458D59657A1971:0x401F81
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: openpty
+        - api: forkpty
+        - and:
+          - api: grantpt
+          - api: unlockpt
