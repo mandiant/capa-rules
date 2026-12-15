@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: set volume label on Windows
+    namespace: host-interaction/hardware/storage
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 55D77AB16377A8A314982F723FCC6FAE:0x46B50B
+  features:
+    - or:
+      - api: kernel32.SetVolumeLabel
