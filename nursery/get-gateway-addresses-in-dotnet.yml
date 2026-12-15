@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: get gateway addresses in .NET
+    namespace: host-interaction/network/address
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    examples:
+      - 1749C96CC1A4BEB9AD4D6E037E40902FAC31042FA40152F1D3794F49ED1A2B5C:0x600033F
+  features:
+    - and:
+      - format: dotnet
+      - property/read: System.Net.NetworkInformation.IPInterfaceProperties::GatewayAddresses
+      - optional:
+        - api: System.Net.NetworkInformation.NetworkInterface::GetIPProperties
