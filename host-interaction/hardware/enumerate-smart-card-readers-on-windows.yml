@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: enumerate smart card readers on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardestablishcontext
+      - https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardlistreadersw
+      - https://learn.microsoft.com/en-us/windows/win32/api/winscard/nf-winscard-scardreleasecontext
+    examples:
+      - 5F66B82558CA92E54E77F216EF4C066C:0x4472BA
+  features:
+    - and:
+      - api: winscard.SCardEstablishContext
+      - api: winscard.SCardListReaders
+      - api: winscard.SCardReleaseContext
