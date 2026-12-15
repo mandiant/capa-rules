@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: monitor session changes on Windows
+    namespace: host-interaction/session
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/wtsapi32/nf-wtsapi32-wtsregistersessionnotification
+      - https://learn.microsoft.com/en-us/windows/win32/api/wtsapi32/nf-wtsapi32-wtsregistersessionnotificationex
+    examples:
+      - 648FC498110B11B4313A47A776E6BA40:0x5D7B60
+  features:
+    - or:
+      - api: wtsapi32.WTSRegisterSessionNotification
+      - api: wtsapi32.WTSRegisterSessionNotificationEx
