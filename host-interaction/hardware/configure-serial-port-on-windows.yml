@@ -1,0 +1,25 @@
+rule:
+  meta:
+    name: configure serial port on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getcommstate
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setcommstate
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-buildcommdcbw
+      - https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-buildcommdcbandtimeoutsa
+    examples:
+      - F59035192098E44B86C4648A0DE4078EDBE80352260276F4755D15D354F5FC58:0x140088180
+  features:
+    - and:
+      - or:
+        - api: kernel32.GetCommState
+        - api: kernel32.BuildCommDCB
+        - api: kernel32.BuildCommDCBAndTimeouts
+      - api: kernel32.SetCommState
+      - optional:
+        - api: kernel32.SetCommTimeouts
