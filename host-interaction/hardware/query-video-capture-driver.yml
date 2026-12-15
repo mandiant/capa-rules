@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: query video capture driver
+    namespace: host-interaction/hardware
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/vfw/nf-vfw-capgetdriverdescriptiona
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x4835F4
+  features:
+    - or:
+      - api: avicap32.capGetDriverDescription
