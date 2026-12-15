@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: synthesize keyboard or mouse input on Windows
+    namespace: host-interaction/gui
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-mouse_event
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-keybd_event
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x47C64A
+  features:
+    - or:
+      - api: user32.SendInput
+      - api: user32.mouse_event
+      - api: user32.keybd_event
