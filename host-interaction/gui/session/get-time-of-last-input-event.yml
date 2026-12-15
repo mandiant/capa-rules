@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: get time of last input event
+    namespace: host-interaction/gui/session
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getlastinputinfo
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x480754
+      - 0000a65749f5902c4d82ffa701198038f0b4870b00a27cfca109f8f933476d82.json.gz:(pid:1248,tid:1460,call:6008)
+  features:
+    - or:
+      - api: user32.GetLastInputInfo
