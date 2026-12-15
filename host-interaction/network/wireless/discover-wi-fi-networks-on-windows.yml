@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: discover Wi-Fi networks on Windows
+    namespace: host-interaction/network/wireless
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Network Configuration Discovery::Wi-Fi Discovery [T1016.002]
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x4258D3
+  features:
+    - or:
+      - api: wlanapi.WlanScan
+      - api: wlanapi.WlanGetNetworkBssList
+      - api: wlanapi.WlanGetAvailableNetworkList
