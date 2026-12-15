@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: delete contact in .NET on Android
+    namespace: host-interaction/contacts
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/android.provider.contactscontract.contacts.contentlookupuri
+      - https://learn.microsoft.com/en-us/dotnet/api/android.content.contentresolver.delete
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000092
+  features:
+    - and:
+      - or:
+        - property/read: Android.Provider.ContactsContract/Contacts::ContentLookupUri
+        - property/read: Android.Provider.ContactsContract/Contacts::ContentUri
+      - api: Android.Content.ContentResolver::Delete
