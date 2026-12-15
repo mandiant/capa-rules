@@ -7,7 +7,7 @@ rule:
       - anushka.virgaonkar@mandiant.com
     scopes:
       static: function
-      dynamic: unsupported  # requires property features
+      dynamic: call
     att&ck:
       - Discovery::System Information Discovery [T1082]
     references:
@@ -38,4 +38,5 @@ rule:
           - and:
             - arch: amd64
             - operand[1].offset: 0x20 = SYSTEM_INFO.dwNumberOfProcessors
+      - api: kernel32.GetActiveProcessorCount
       - property/read: System.Environment::ProcessorCount
