@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: query user account information on Windows
+    namespace: host-interaction/accounts
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::Account Discovery [T1087]
+    examples:
+      - 883BF161937F8DC6E766B07000110254:0x409420
+  features:
+    - or:
+      - api: netapi32.NetUserGetInfo
