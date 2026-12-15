@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: subscribe to session ending notifications in .NET
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - D71CD578B981E5777E2745C6E3F436173358E5CE97D2C0EF27ED34D330CB08C9:0x60000ED
+  features:
+    - and:
+      - format: dotnet
+      - api: Microsoft.Win32.SystemEvents::add_SessionEnding
+      - optional:
+        - api: Microsoft.Win32.SessionEndingEventHandler::ctor
