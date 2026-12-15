@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: get remote name of mapped network resource
+    namespace: host-interaction/network
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winnetwk/nf-winnetwk-wnetgetconnectionw
+    examples:
+      - 55D77AB16377A8A314982F723FCC6FAE:0x46B488
+  features:
+    - or:
+      - api: mpr.WNetGetConnection
