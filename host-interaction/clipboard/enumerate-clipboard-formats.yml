@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: enumerate clipboard formats
+    namespace: host-interaction/clipboard
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x46D860
+  features:
+    - or:
+      - api: user32.EnumClipboardFormats
