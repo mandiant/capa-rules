@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: resolve proxy for URL via WinHTTP
+    namespace: communication/http
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 648FC498110B11B4313A47A776E6BA40:0x64D78C
+  features:
+    - or:
+      - api: winhttp.WinHttpGetProxyForUrl
+      - api: winhttp.WinHttpGetProxyForUrlEx
