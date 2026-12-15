@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: get ARP table
+    namespace: host-interaction/network/address
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    examples:
+      - A6594D9550D56DDEAAC8B3140821E698EEFB7163BA29F0119C2EF19BEB6040B0:0x1400086A0
+  features:
+    - or:
+      - api: iphlpapi.GetIpNetTable
