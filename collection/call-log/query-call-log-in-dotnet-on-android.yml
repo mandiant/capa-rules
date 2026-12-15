@@ -1,0 +1,22 @@
+rule:
+  meta:
+    name: query call log in .NET on Android
+    namespace: collection/call-log
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/android.provider.calllog.calls.contenturi
+      - https://learn.microsoft.com/en-us/dotnet/api/android.content.cursorloader
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x600003B
+  features:
+    - and:
+      - property/read: Android.Provider.CallLog/Calls::ContentUri
+      - or:
+        - api: Android.Content.ContentResolver::Query
+        - and:
+          - api: Android.Content.CursorLoader::ctor
+          - api: Android.Content.AsyncTaskLoader::LoadInBackground
