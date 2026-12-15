@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: disconnect or log off Windows session
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - E5369AC309F1BE6D77AFEEB3EDAB0ED8:0x401950
+  features:
+    - or:
+      - api: wtsapi32.WTSDisconnectSession
+      - api: wtsapi32.WTSLogoffSession
