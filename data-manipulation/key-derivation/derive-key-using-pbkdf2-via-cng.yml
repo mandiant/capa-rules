@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: derive key using PBKDF2 via CNG
+    namespace: data-manipulation/key-derivation
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptderivekeypbkdf2
+    examples:
+      - 112F9F0E8D349858A80DD8C14190E620:0x4F1370
+  features:
+    - or:
+      - api: bcrypt.BCryptDeriveKeyPBKDF2
