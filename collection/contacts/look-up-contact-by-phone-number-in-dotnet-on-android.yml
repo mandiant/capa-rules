@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: look up contact by phone number in .NET on Android
+    namespace: collection/contacts
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/android.provider.contactscontract.phonelookup.contentfilteruri
+      - https://learn.microsoft.com/en-us/dotnet/api/android.content.contentresolver.query
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x600003E
+  features:
+    - and:
+      - property/read: Android.Provider.ContactsContract/PhoneLookup::ContentFilterUri
+      - api: Android.Content.ContentResolver::Query
