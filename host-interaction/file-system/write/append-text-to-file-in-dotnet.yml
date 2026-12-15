@@ -1,0 +1,30 @@
+rule:
+  meta:
+    name: append text to file in .NET
+    namespace: host-interaction/file-system/write
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    mbc:
+      - File System::Writes File [C0052]
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000034
+  features:
+    - and:
+      - format: dotnet
+      - or:
+        - api: System.IO.File::AppendAllLines
+        - api: System.IO.File::AppendAllLinesAsync
+        - api: System.IO.File::AppendAllText
+        - api: System.IO.File::AppendAllTextAsync
+        - and:
+          - or:
+            - api: System.IO.File::AppendText
+            - api: System.IO.FileInfo::AppendText
+          - or:
+            - api: System.IO.TextWriter::Write
+            - api: System.IO.TextWriter::WriteLine
+            - api: System.IO.StreamWriter::Write
+            - api: System.IO.StreamWriter::WriteLine
