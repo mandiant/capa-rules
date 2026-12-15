@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: get proxy configuration via WinHTTP
+    namespace: communication/http
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    att&ck:
+      - Discovery::System Network Configuration Discovery [T1016]
+    examples:
+      - 152D4C9F63EFB332CCB134C6953C0104:0x14003A5C8
+  features:
+    - or:
+      - api: winhttp.WinHttpGetIEProxyConfigForCurrentUser
+      - api: winhttp.WinHttpGetDefaultProxyConfiguration
