@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: read Windows performance counter
+    namespace: host-interaction/os
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: span of calls
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhcollectquerydata
+      - https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhgetformattedcountervalue
+      - https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.performancecounter.nextvalue
+    examples:
+      - D71CD578B981E5777E2745C6E3F436173358E5CE97D2C0EF27ED34D330CB08C9:0x600006A
+  features:
+    - or:
+      - and:
+        - api: pdh.PdhCollectQueryData
+        - api: pdh.PdhGetFormattedCounterValue
+      - api: System.Diagnostics.PerformanceCounter::NextValue
