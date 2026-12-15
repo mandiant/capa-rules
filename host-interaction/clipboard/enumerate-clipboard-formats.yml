@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: enumerate clipboard formats
+    namespace: host-interaction/clipboard
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumclipboardformats
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x46D860
+  features:
+    - or:
+      - api: user32.EnumClipboardFormats
