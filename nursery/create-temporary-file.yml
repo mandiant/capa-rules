@@ -1,0 +1,26 @@
+rule:
+  meta:
+    name: create temporary file
+    namespace: host-interaction/file-system/create
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man3/mkstemp.3.html
+      - https://man7.org/linux/man-pages/man3/tmpfile.3.html
+    examples:
+      - 2AE805B68D7408CC40AD058BC0B8B2B5C29D77760084A5230448E47CEC1C43F4:0x426340
+  features:
+    - or:
+      - api: mkstemp
+      - api: mkstemp64
+      - api: mkostemp
+      - api: mkostemp64
+      - api: mkstemps
+      - api: mkstemps64
+      - api: mkostemps
+      - api: mkostemps64
+      - api: tmpfile
+      - api: tmpfile64
