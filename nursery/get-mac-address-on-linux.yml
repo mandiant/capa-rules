@@ -9,9 +9,19 @@ rule:
       dynamic: span of calls
     att&ck:
       - Discovery::System Information Discovery [T1082]
+    references:
+      - https://man7.org/linux/man-pages/man7/netdevice.7.html
+    examples:
+      - 2BF18D0403677378ADAD9001B1243211:0x405299
   features:
     - and:
       - os: linux
-      - match: host-interaction/file-system/read
-      - string: /\/sys\/class\/net\/\S+\/address/
-        description: pseudo-file path like /sys/class/net/eth0/address
+      - or:
+        - and:
+          - match: host-interaction/file-system/read
+          - string: /\/sys\/class\/net\/\S+\/address/
+            description: pseudo-file path like /sys/class/net/eth0/address
+        - basic block:
+          - and:
+            - api: ioctl
+            - number: 0x8927 = SIOCGIFHWADDR
