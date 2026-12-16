@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: query child process status
+    namespace: host-interaction/process
+    authors:
+      - wballenthin@hex-rays.com
+    description: wait or poll for a child process to change state
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 7351F8A40C5450557B24622417FC478D:0x40231E
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: wait
+        - api: waitpid
+        - api: waitid
+        - api: wait3
+        - api: wait4
