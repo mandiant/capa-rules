@@ -1,0 +1,22 @@
+rule:
+  meta:
+    name: get current group ID on Linux
+    namespace: host-interaction/session
+    authors:
+      - OpenAI Codex
+    description: get the real or effective group ID of the calling process
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/getgid.2.html
+    examples:
+      - 2BF18D0403677378ADAD9001B1243211:0x40A766
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - or:
+        - api: getgid
+        - api: getegid
