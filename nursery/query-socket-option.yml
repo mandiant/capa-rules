@@ -1,0 +1,13 @@
+rule:
+  meta:
+    name: query socket option
+    namespace: communication/socket
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 2BF18D0403677378ADAD9001B1243211:0x40196A
+  features:
+    - api: getsockopt
