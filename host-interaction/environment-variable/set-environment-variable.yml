@@ -9,10 +9,14 @@ rule:
       dynamic: call
     mbc:
       - Operating System::Environment Variable::Set Variable [C0034.001]
+    references:
+      - https://man7.org/linux/man-pages/man3/setenv.3.html
     examples:
-      - 0731679c5f99e8ee65d8b29a3cabfc6b:0x43EA81
+      - 0731679c5f99e8ee65d8b29a3cabfc6b:0x43F071
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x429E50
   features:
     - or:
       - api: kernel32.SetEnvironmentStrings
       - api: kernel32.SetEnvironmentVariable
       - api: System.Environment::SetEnvironmentVariable
+      - api: setenv
