@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: write HTTP response body in ASP.NET
+    namespace: communication/http/server
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - be619015f1d5fb13d3bcd48d1b0843759a5e040d8af3da50f2d8f55b5a680e02:0x6000005
+  features:
+    - or:
+      - api: System.Web.HttpResponse::Write
+      - api: System.Web.HttpResponse::BinaryWrite
+      - api: System.Web.HttpResponse::WriteFile
+      - api: System.Web.HttpResponse::TransmitFile
