@@ -10,9 +10,20 @@ rule:
     references:
       - https://www.techradar.com/news/best-dns-server
       - https://developers.google.com/speed/public-dns/docs/using
+    examples:
+      - 19f16a4eceb8b57b2bcad11c76446f05b1e1f4b7c7f23201e08dc8fa07659cf0:0x200ECDC
   features:
     - or:
       - string: "8.8.8.8"
       - string: "8.8.4.4"
       - string: "2001:4860:4860::8888"
       - string: "2001:4860:4860::8844"
+      # The address constant alone can also be repeated byte data.
+      - basic block:
+        - and:
+          - number: 0x08080808 = 8.8.8.8
+          - or:
+            - number: 0x3500 = port 53 in network byte order on little-endian systems
+            - and:
+              - api: htons
+              - number: 53 = DNS
