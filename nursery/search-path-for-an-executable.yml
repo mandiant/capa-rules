@@ -1,0 +1,28 @@
+rule:
+  meta:
+    name: search PATH for an executable
+    namespace: host-interaction/file-system
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: unsupported  # requires a loop
+    references:
+      - https://man7.org/linux/man-pages/man3/getenv.3.html
+      - https://man7.org/linux/man-pages/man2/access.2.html
+    examples:
+      - 19F16A4ECEB8B57B2BCAD11C76446F05B1E1F4B7C7F23201E08DC8FA07659CF0:0x2010D5D
+  features:
+    - and:
+      - format: elf
+      - basic block:
+        - and:
+          - api: getenv
+          - string: "PATH"
+      - characteristic: loop
+      - basic block:
+        - and:
+          - or:
+            - api: access
+            - api: faccessat
+          - number: 1 = X_OK
