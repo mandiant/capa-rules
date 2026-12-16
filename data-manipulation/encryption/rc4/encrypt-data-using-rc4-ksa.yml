@@ -12,11 +12,14 @@ rule:
     mbc:
       - Cryptography::Encrypt Data::RC4 [C0027.009]
       - Cryptography::Encryption Key::RC4 KSA [C0028.002]
+    references:
+      - https://en.wikipedia.org/wiki/RC4
     examples:
       - 34404A3FB9804977C6AB86CB991FB130:0x403D40
       - 9324D1A8AE37A36AE560C37448C9705A:0x404950
       - 2B8BEC5BCB1777EAA155D832F7AFC797:0x405C42
       - 73CE04892E5F39EC82B00C02FC04C70F:0x40646E
+      - ec22c6e3537fcc0003bb73dd42f41ae077b2cb3ad9cdab295bca46dc91eac1e1:0x409940
   features:
     - and:
       - or:
@@ -50,6 +53,23 @@ rule:
             - description: modulo key length
             - mnemonic: div
             - mnemonic: idiv
+        - and:
+          - description: initialize and shuffle bytes in separate loops with signed remainder arithmetic
+          - characteristic: loop
+          - count(number(0xFF)): 2 or more
+          - instruction:
+            - mnemonic: cmp
+            - number: 0xFF
+          - mnemonic: idiv
+          - basic block:
+            - and:
+              - count(mnemonic(movzx)): 2 or more
+              - instruction:
+                - mnemonic: sar
+                - number: 0x1F
+              - instruction:
+                - mnemonic: shr
+                - number: 0x18
         - and:
           - description: write DWORDs instead of bytes
           - or:
