@@ -12,4 +12,5 @@ rule:
   features:
     - and:
       - api: avifil32.AVIMakeCompressedStream
+      - api: avifil32.AVIStreamSetFormat
       - api: avifil32.AVIStreamWrite
