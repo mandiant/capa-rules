@@ -1,7 +1,7 @@
 rule:
   meta:
     name: write compressed AVI stream
-    namespace: host-interaction/file-system/write
+    namespace: data-manipulation/compression
     authors:
       - OpenAI Codex
     scopes:
