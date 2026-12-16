@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: read ASP.NET machine key configuration
+    namespace: collection
+    authors:
+      - OpenAI Codex
+    description: These settings can specify automatic key generation instead of literal key material.
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.machinekeysection.validationkey
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.machinekeysection.decryptionkey
+    examples:
+      - ed924c3e71eab12279f1e161fc52f5328f080f0e2766ec7bcd9a4ec11f2a60db:0x600000D
+  features:
+    - or:
+      - property/read: System.Web.Configuration.MachineKeySection::ValidationKey
+      - property/read: System.Web.Configuration.MachineKeySection::DecryptionKey
