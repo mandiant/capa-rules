@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: enumerate types via reflection in .NET
+    namespace: runtime/dotnet
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly.gettypes
+      - https://learn.microsoft.com/en-us/dotnet/api/system.reflection.module.gettypes
+    examples:
+      - 6c8b0f234a239eb76c80b6e5b911720dfcd3738ff410375fbc65030c1f8fefe1:0x6000010
+  features:
+    - or:
+      - api: System.Reflection.Assembly::GetTypes
+      - api: System.Reflection.Assembly::GetExportedTypes
+      - api: System.Reflection.Module::GetTypes
+      - property/read: System.Reflection.Assembly::DefinedTypes
+      - property/read: System.Reflection.Assembly::ExportedTypes
