@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: get socket peer address
+    namespace: communication/socket
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/getpeername.2.html
+    examples:
+      - 8333822ED41D9F2B302CF8E21B126EFC:0x405067
+  features:
+    - api: getpeername
