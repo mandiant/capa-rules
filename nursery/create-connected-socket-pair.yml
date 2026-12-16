@@ -1,0 +1,13 @@
+rule:
+  meta:
+    name: create connected socket pair
+    namespace: communication/socket
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 8426362268549F8B69BF7FFDD070D0EF9E24F5EA69DF27FF39A60D1AB5EC8355:0x41AEE0
+  features:
+    - api: socketpair
