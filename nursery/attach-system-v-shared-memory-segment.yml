@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: attach System V shared memory segment
+    namespace: host-interaction/memory
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/shmat.2.html
+    examples:
+      - 7B3CD8C1BD0249DF458084F28D91648AD14E1BAF455FDD53B174481D540070C6:0x43AF24
+  features:
+    - api: shmat
