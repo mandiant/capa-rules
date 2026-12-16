@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: lock memory pages
+    namespace: host-interaction/memory
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/mlock.2.html
+    examples:
+      - 1C849ADCCCAD4643303297FB66BFE81C5536BE39A87601D67664AF1D14E02B9E:0x41DCE0
+  features:
+    - and:
+      - format: elf
+      - or:
+        - api: mlock
+        - api: mlock2
+        - api: mlockall
