@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: read ASP.NET application cache entry
+    namespace: host-interaction/cache
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.caching.cache.get
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.caching.cache.item
+    examples:
+      - eaee79819fa3e8c25bbb024b4a2102627b81509c88dd9df0028d468876856e6c:0x6000002
+  features:
+    - or:
+      - api: System.Web.Caching.Cache::Get
+      - property/read: System.Web.Caching.Cache::Item
