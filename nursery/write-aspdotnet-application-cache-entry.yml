@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: write ASP.NET application cache entry
+    namespace: host-interaction/cache
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - eaee79819fa3e8c25bbb024b4a2102627b81509c88dd9df0028d468876856e6c:0x6000001
+  features:
+    - and:
+      - or:
+        - api: System.Web.Caching.Cache::Insert
+        - api: System.Web.Caching.Cache::Add
+        - property/write: System.Web.Caching.Cache::Item
+      - optional:
+        - property/read: System.Web.HttpRuntime::Cache
