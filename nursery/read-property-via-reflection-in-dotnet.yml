@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: read property via reflection in .NET
+    namespace: runtime/dotnet
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.reflection.propertyinfo.getvalue
+    examples:
+      - be619015f1d5fb13d3bcd48d1b0843759a5e040d8af3da50f2d8f55b5a680e02:0x6000013
+  features:
+    - api: System.Reflection.PropertyInfo::GetValue
