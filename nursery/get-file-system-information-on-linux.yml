@@ -7,9 +7,20 @@ rule:
     scopes:
       static: basic block
       dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/statfs.2.html
+      - https://man7.org/linux/man-pages/man3/statvfs.3.html
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x42CEDF
   features:
     - and:
       - os: linux
       - or:
         - api: statfs
         - api: fstatfs
+        - api: statfs64
+        - api: fstatfs64
+        - api: statvfs
+        - api: fstatvfs
+        - api: statvfs64
+        - api: fstatvfs64
