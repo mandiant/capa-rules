@@ -13,9 +13,11 @@ rule:
       - Communication::Socket Communication::Send Data [C0001.007]
     examples:
       - Practical Malware Analysis Lab 01-01.dll_:0x10001010
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x44DEA0
   features:
     - or:
       - api: send
+      - api: sendmsg
       - api: ws2_32.send
       - api: ws2_32.#19 = send
       - api: ws2_32.sendto
