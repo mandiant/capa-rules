@@ -12,24 +12,26 @@ rule:
     att&ck:
       - Discovery::System Network Configuration Discovery [T1016]
     references:
+      - https://man7.org/linux/man-pages/man3/getifaddrs.3.html
+      - https://man7.org/linux/man-pages/man3/if_nameindex.3.html
       - https://man7.org/linux/man-pages/man7/netdevice.7.html
     examples:
       - B7841B9D5DC1F511A93CC7576672EC0C:0x1000EBF0
       - ec22c6e3537fcc0003bb73dd42f41ae077b2cb3ad9cdab295bca46dc91eac1e1:0x412B00
+      - 99c5dbeb545af3ef1f0f9643449015988c4e02bf8a7164b5d6c86f67e6dc2d28:0x402CD0
   features:
     - or:
       - and:
         - os: windows
         - api: iphlpapi.GetIfTable
         - api: iphlpapi.GetAdaptersInfo
-      - and:
-        - os: linux
-        - or:
-          - api: getifaddrs
-          - basic block:
-            - and:
-              - api: ioctl
-              - number: 0x8912 = SIOCGIFCONF
+      - api: getifaddrs
+      - api: if_nameindex
+      - basic block:
+        - and:
+          - os: linux
+          - api: ioctl
+          - number: 0x8912 = SIOCGIFCONF
       - and:
         - or:
           - api: System.Net.NetworkInformation.NetworkInterface::GetIPProperties
