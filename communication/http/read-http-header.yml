@@ -10,9 +10,13 @@ rule:
       dynamic: call
     mbc:
       - Communication::HTTP Communication::Read Header [C0002.014]
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.httprequest.headers
     examples:
       - 6A352C3E55E8AE5ED39DC1BE7FB964B1:0x10002A30
+      - ed924c3e71eab12279f1e161fc52f5328f080f0e2766ec7bcd9a4ec11f2a60db:0x600000D
   features:
     - or:
       - api: winhttp.WinHttpQueryHeaders
       - property/read: System.Net.WebClient::Headers
+      - property/read: System.Web.HttpRequest::Headers
