@@ -9,7 +9,10 @@ rule:
       dynamic: call
     mbc:
       - Process::Create Process [C0017]
+    references:
+      - https://man7.org/linux/man-pages/man3/popen.3.html
     examples:
+      - 294B8DB1F2702B60FB2E42FDC50C2CEE6A5046112DA9A5703A548A4FA50477BC:0x404E80
       - e353d3fbfb5c3738a77a622adff9a416:0x401626
   features:
     - or:
@@ -17,3 +20,5 @@ rule:
       - api: _system
       - api: wsystem
       - api: _wsystem
+      - api: popen
+      - api: _popen
