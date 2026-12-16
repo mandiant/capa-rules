@@ -11,12 +11,20 @@ rule:
       dynamic: call
     att&ck:
       - Discovery::System Network Configuration Discovery [T1016]
+    references:
+      - https://man7.org/linux/man-pages/man7/netdevice.7.html
     examples:
       - Practical Malware Analysis Lab 05-01.dll_:0x100037e6
       - 4C0553285D724DCAF5909924B4E3E90A:0x402010
+      - 19f16a4eceb8b57b2bcad11c76446f05b1e1f4b7c7f23201e08dc8fa07659cf0:0x2007D99
   features:
     - or:
       - api: getsockname
+      - basic block:
+        - and:
+          - os: linux
+          - api: ioctl
+          - number: 0x8915 = SIOCGIFADDR
       - and:
         - api: GetAdaptersInfo
         - offset: 0x1B0 = IP_ADAPTER_INFO.IpAddressList.IpAddress
