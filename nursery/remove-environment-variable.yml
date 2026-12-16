@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: remove environment variable
+    namespace: host-interaction/environment-variable
+    authors:
+      - wballenthin@hex-rays.com
+    description: remove a named variable or clear the entire process environment
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 2AE805B68D7408CC40AD058BC0B8B2B5C29D77760084A5230448E47CEC1C43F4:0x407FD0
+  features:
+    - or:
+      - api: unsetenv
+      - api: clearenv
