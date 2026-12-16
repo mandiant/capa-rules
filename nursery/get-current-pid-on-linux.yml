@@ -7,11 +7,13 @@ rule:
     scopes:
       static: basic block
       dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/getpid.2.html
+    examples:
+      - 34dbc85ed0386e024c724c7969e8d0ff0ff0b1882508ea259c458d59657a1971:0x401EF8
   features:
     - and:
       - or:
         - os: linux
         - os: android
-      - or:
-        - api: getpid
-        - api: getppid
+      - api: getpid

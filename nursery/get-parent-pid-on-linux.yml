@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: get parent PID on Linux
+    namespace: host-interaction/process
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: basic block
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man2/getpid.2.html
+    examples:
+      - EC22C6E3537FCC0003BB73DD42F41AE077B2CB3AD9CDAB295BCA46DC91EAC1E1:0x412504
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - api: getppid
