@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: import asymmetric key from XML in .NET
+    namespace: data-manipulation/encryption
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.asymmetricalgorithm.fromxmlstring
+      - https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.rsa.fromxmlstring
+    examples:
+      - 387f15043f0198fd3a637b0758c2b6dde9ead795c3ed70803426fc355731b173:0x60000BD
+  features:
+    - or:
+      - api: System.Security.Cryptography.AsymmetricAlgorithm::FromXmlString
+      - api: System.Security.Cryptography.RSA::FromXmlString
+      - api: System.Security.Cryptography.DSA::FromXmlString
+      - api: System.Security.Cryptography.RSACryptoServiceProvider::FromXmlString
+      - api: System.Security.Cryptography.DSACryptoServiceProvider::FromXmlString
