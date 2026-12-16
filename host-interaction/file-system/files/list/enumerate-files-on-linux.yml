@@ -12,7 +12,8 @@ rule:
     mbc:
       - Discovery::File and Directory Discovery [E1083]
     examples:
-      - 7351f8a40c5450557b24622417fc478d:0x405438
+      - 7351f8a40c5450557b24622417fc478d:0x402089
+      - 7594bf1d87d35b489545e283ef1785bb2e04637cc1ff1aca9b666dde70528e2b:0x2002580
   features:
     - and:
       - or:
@@ -25,5 +26,11 @@ rule:
             - api: getdents
             - api: getdents64
         - and:
-          - api: opendir
-          - api: readdir
+          - or:
+            - api: opendir
+            - api: fdopendir
+          - or:
+            - api: readdir
+            - api: readdir64
+            - api: readdir_r
+            - api: readdir64_r
