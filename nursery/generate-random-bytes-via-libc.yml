@@ -1,0 +1,22 @@
+rule:
+  meta:
+    name: generate random bytes via libc
+    namespace: data-manipulation/prng
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    mbc:
+      - Cryptography::Generate Pseudo-random Sequence::Use API [C0021.003]
+    references:
+      - https://man7.org/linux/man-pages/man2/getrandom.2.html
+      - https://man7.org/linux/man-pages/man3/getentropy.3.html
+      - https://man7.org/linux/man-pages/man3/arc4random.3.html
+    examples:
+      - 2AE805B68D7408CC40AD058BC0B8B2B5C29D77760084A5230448E47CEC1C43F4:0x40B160
+  features:
+    - or:
+      - api: getrandom
+      - api: getentropy
+      - api: arc4random_buf
