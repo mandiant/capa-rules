@@ -1,0 +1,30 @@
+rule:
+  meta:
+    name: get group database entry on Linux
+    namespace: host-interaction/session
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: instruction
+      dynamic: call
+    references:
+      - https://man7.org/linux/man-pages/man3/getgrnam.3.html
+      - https://man7.org/linux/man-pages/man3/getgrent.3.html
+      - https://man7.org/linux/man-pages/man3/getgrent_r.3.html
+      - https://man7.org/linux/man-pages/man3/fgetgrent.3.html
+    examples:
+      - 2AE805B68D7408CC40AD058BC0B8B2B5C29D77760084A5230448E47CEC1C43F4:0x41C023
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - or:
+        - api: getgrgid
+        - api: getgrgid_r
+        - api: getgrnam
+        - api: getgrnam_r
+        - api: getgrent
+        - api: fgetgrent
+        - api: getgrent_r
+        - api: fgetgrent_r
