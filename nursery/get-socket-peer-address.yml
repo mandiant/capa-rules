@@ -1,0 +1,13 @@
+rule:
+  meta:
+    name: get socket peer address
+    namespace: communication/socket
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 8333822ED41D9F2B302CF8E21B126EFC:0x405067
+  features:
+    - api: getpeername
