@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: enumerate types via reflection in .NET
+    namespace: runtime/dotnet
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: call
+    examples:
+      - 6c8b0f234a239eb76c80b6e5b911720dfcd3738ff410375fbc65030c1f8fefe1:0x6000010
+  features:
+    - or:
+      - api: System.Reflection.Assembly::GetTypes
+      - api: System.Reflection.Assembly::GetExportedTypes
+      - api: System.Reflection.Module::GetTypes
+      - property/read: System.Reflection.Assembly::DefinedTypes
+      - property/read: System.Reflection.Assembly::ExportedTypes
