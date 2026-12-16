@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: register output filter in Apache
+    namespace: communication/http/server
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://github.com/apache/httpd/blob/2.4.x/include/util_filter.h
+    examples:
+      - 7b3cd8c1bd0249df458084f28d91648ad14e1baf455fdd53b174481d540070c6:0x44C179
+  features:
+    - or:
+      - api: ap_register_output_filter
+      - api: ap_register_output_filter_protocol
