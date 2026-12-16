@@ -10,16 +10,29 @@ rule:
       dynamic: span of calls
     mbc:
       - Communication::HTTP Communication::Set Header [C0002.013]
+    references:
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.httpresponse.headers
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.httpresponse.appendheader
+      - https://learn.microsoft.com/en-us/dotnet/api/system.web.httpresponse.addheader
     examples:
       - 6A352C3E55E8AE5ED39DC1BE7FB964B1:0x1000E230
+      - ed924c3e71eab12279f1e161fc52f5328f080f0e2766ec7bcd9a4ec11f2a60db:0x600000D
   features:
     - or:
       - api: winhttp.WinHttpAddRequestHeaders
       - api: System.Net.WebSockets.ClientWebSocketOptions::SetRequestHeader
+      - api: System.Web.HttpResponse::AddHeader
+      - api: System.Web.HttpResponse::AppendHeader
       - property/write: System.Net.WebClient::Headers
       - and:
+        # WebClient also exposes QueryString, which can be updated with Set.
+        - property/read: System.Net.WebClient::Headers
+        - api: System.Collections.Specialized.NameValueCollection::Add
+      - and:
         - or:
-          - property/read: System.Net.WebClient::Headers
           - property/read: System.Net.WebRequest::Headers
           - property/read: System.Net.HttpWebRequest::Headers
-        - api: System.Collections.Specialized.NameValueCollection::Add
+          - property/read: System.Web.HttpResponse::Headers
+        - or:
+          - api: System.Collections.Specialized.NameValueCollection::Add
+          - api: System.Collections.Specialized.NameValueCollection::Set
