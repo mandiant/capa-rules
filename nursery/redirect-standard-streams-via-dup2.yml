@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: redirect standard streams via dup2
+    namespace: host-interaction/process
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: basic block
+      dynamic: unsupported  # requires two calls in the same basic block
+    references:
+      - https://man7.org/linux/man-pages/man2/dup.2.html
+    examples:
+      - 7351F8A40C5450557B24622417FC478D:0x40236D
+  features:
+    - and:
+      - format: elf
+      - count(api(dup2)): 2 or more
+      - 2 or more:
+        - number: 0 = STDIN_FILENO
+        - number: 1 = STDOUT_FILENO
+        - number: 2 = STDERR_FILENO
