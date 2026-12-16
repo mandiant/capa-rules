@@ -11,8 +11,11 @@ rule:
       dynamic: span of calls
     att&ck:
       - Discovery::System Network Configuration Discovery [T1016]
+    references:
+      - https://man7.org/linux/man-pages/man7/netdevice.7.html
     examples:
       - B7841B9D5DC1F511A93CC7576672EC0C:0x1000EBF0
+      - ec22c6e3537fcc0003bb73dd42f41ae077b2cb3ad9cdab295bca46dc91eac1e1:0x412B00
   features:
     - or:
       - and:
@@ -21,7 +24,12 @@ rule:
         - api: iphlpapi.GetAdaptersInfo
       - and:
         - os: linux
-        - api: getifaddrs
+        - or:
+          - api: getifaddrs
+          - basic block:
+            - and:
+              - api: ioctl
+              - number: 0x8912 = SIOCGIFCONF
       - and:
         - or:
           - api: System.Net.NetworkInformation.NetworkInterface::GetIPProperties
