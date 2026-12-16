@@ -9,10 +9,12 @@ rule:
       dynamic: span of calls
     references:
       - https://learn.microsoft.com/en-us/windows/win32/api/vfw/nf-vfw-avimakecompressedstream
+      - https://learn.microsoft.com/en-us/windows/win32/api/vfw/nf-vfw-avistreamsetformat
       - https://learn.microsoft.com/en-us/windows/win32/api/vfw/nf-vfw-avistreamwrite
     examples:
       - 9C71AE0BC6355CC2801E2052DBA0D6133D0951C3AD607B152D0CF75A1617E749:0x10017721
   features:
     - and:
       - api: avifil32.AVIMakeCompressedStream
+      - api: avifil32.AVIStreamSetFormat
       - api: avifil32.AVIStreamWrite
