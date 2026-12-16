@@ -6,13 +6,14 @@ rule:
       - moritz.raabe@mandiant.com
       - michael.hunhoff@mandiant.com
     scopes:
-      static: function
+      static: basic block
       dynamic: call
     mbc:
       - File System::Create Directory [C0046]
     examples:
-      - Practical Malware Analysis Lab 17-02.dll_:0x10008f62
+      - Practical Malware Analysis Lab 17-02.dll_:0x10008F8C
       - 692f7fd6d198e804d6af98eb9e390d61:0x6000003
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x416F30
   features:
     - or:
       - api: kernel32.CreateDirectory
@@ -23,6 +24,11 @@ rule:
       - api: SHCreateDirectory
       - api: SHCreateDirectoryEx
       - api: mkdir
+      - and:
+        - api: mkdtemp
+        - optional:
+          - substring: "XXXXXX"
+            description: temporary directory name template
       - api: _mkdir
       - api: _wmkdir
       - api: System.IO.Directory::CreateDirectory
