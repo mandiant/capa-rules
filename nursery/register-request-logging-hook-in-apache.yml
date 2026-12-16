@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: register request logging hook in Apache
+    namespace: communication/http/server
+    authors:
+      - OpenAI Codex
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://httpd.apache.org/docs/2.4/developer/modguide.html
+    examples:
+      - 7b3cd8c1bd0249df458084f28d91648ad14e1baf455fdd53b174481d540070c6:0x48916F
+  features:
+    - api: ap_hook_log_transaction
