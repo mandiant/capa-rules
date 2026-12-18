@@ -1,0 +1,54 @@
+rule:
+  meta:
+    name: insert contact in .NET on Android
+    namespace: host-interaction/contacts
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000090
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - property/read: Android.Provider.ContactsContract/RawContacts::ContentUri
+      - or:
+        - api: Android.Content.ContentResolver::Insert
+        - and:
+          - api: Android.Content.ContentProviderOperation::NewInsert
+          - api: Android.Content.ContentResolver::ApplyBatch
+      - optional:
+        - description: column name for the contact or data row
+        - or:
+          - string: "account_type"
+            description: type of account that owns the raw contact
+          - string: "account_name"
+            description: name of the account that owns the raw contact
+          - string: "raw_contact_id"
+            description: link from the data row to its raw contact
+          - string: "mimetype"
+            description: kind of contact data stored in this row
+          - string: "data1"
+            description: display name for a name row or phone number for a phone row
+          - string: "data2"
+            description: given name for a name row or number type for a phone row
+          - string: "data3"
+            description: family name for a name row or custom label for a phone row
+          - string: "data4"
+            description: name prefix for a name row or normalized number for a phone row
+      - optional:
+        - description: value of the mimetype column
+        - or:
+          - string: "vnd.android.cursor.item/name"
+            description: MIME type for a structured name
+          - string: "vnd.android.cursor.item/phone_v2"
+            description: MIME type for a phone number
+      - optional:
+        - string: "com.android.contacts"
+          description: contacts provider authority (first argument to ApplyBatch)
+        - property/read: Android.Provider.ContactsContract/Data::ContentUri
+        - api: Android.Content.ContentProviderOperation/Builder::WithValue
+        - api: Android.Content.ContentProviderOperation/Builder::WithValueBackReference
+        - api: Android.Content.ContentProviderOperation/Builder::Build

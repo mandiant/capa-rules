@@ -1,0 +1,23 @@
+rule:
+  meta:
+    name: configure accessibility event types in .NET on Android
+    namespace: host-interaction/gui/accessibility
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000032
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - property/write: Android.AccessibilityServices.AccessibilityServiceInfo::EventTypes
+      - api: Android.AccessibilityServices.AccessibilityService::SetServiceInfo
+      - optional:
+        - property/read: Android.AccessibilityServices.AccessibilityService::ServiceInfo
+        - property/read: Android.AccessibilityServices.AccessibilityServiceInfo::Flags
+        - property/write: Android.AccessibilityServices.AccessibilityServiceInfo::Flags
+        - property/write: Android.AccessibilityServices.AccessibilityServiceInfo::FeedbackType
+        - property/write: Android.AccessibilityServices.AccessibilityServiceInfo::NotificationTimeout

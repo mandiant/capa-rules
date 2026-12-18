@@ -1,0 +1,31 @@
+rule:
+  meta:
+    name: delete contact in .NET on Android
+    namespace: host-interaction/contacts
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000092
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - or:
+        - property/read: Android.Provider.ContactsContract/Contacts::ContentLookupUri
+        - property/read: Android.Provider.ContactsContract/Contacts::ContentUri
+      - api: Android.Content.ContentResolver::Delete
+      - optional:
+        - description: contact column used to find the entry to delete
+        - or:
+          - string: "display_name"
+            description: name shown for the contact
+          - string: "lookup"
+            description: key used to build the contact lookup URI
+      - optional:
+        - api: Android.Content.ContentResolver::Query
+        - api: Android.Database.ICursor::GetColumnIndex
+        - api: Android.Database.ICursor::GetString
+        - api: Android.Net.Uri::WithAppendedPath
