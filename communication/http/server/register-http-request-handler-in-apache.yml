@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: register HTTP request handler in Apache
+    namespace: communication/http/server
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 7b3cd8c1bd0249df458084f28d91648ad14e1baf455fdd53b174481d540070c6:0x44C261
+  features:
+    - or:
+      - api: ap_hook_handler
+      - api: ap_hook_quick_handler
