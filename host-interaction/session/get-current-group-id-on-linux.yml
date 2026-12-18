@@ -1,0 +1,20 @@
+rule:
+  meta:
+    name: get current group ID on Linux
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    description: get the real or effective group ID of the calling process
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x44BE89
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - or:
+        - api: getgid
+        - api: getegid
