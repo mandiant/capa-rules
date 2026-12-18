@@ -1,0 +1,15 @@
+rule:
+  meta:
+    name: get system power status
+    namespace: host-interaction/hardware
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 9FF8E68343CC29C1036650FC153E69F7:0x48320C
+  features:
+    - and:
+      - os: windows
+      - api: kernel32.GetSystemPowerStatus
