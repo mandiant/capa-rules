@@ -5,13 +5,14 @@ rule:
     authors:
       - "@mr-tz"
     scopes:
-      static: function
+      static: instruction
       dynamic: call
     att&ck:
       - Discovery::System Service Discovery [T1007]
     examples:
-      - Practical Malware Analysis Lab 17-02.dll_:0x1000bf52
+      - Practical Malware Analysis Lab 17-02.dll_:0x1000C04A
+      - 6A352C3E55E8AE5ED39DC1BE7FB964B1:0x1000BE39  # QueryServiceConfigW
   features:
     - or:
-      - api: advapi32.QueryServiceConfigA
-      - api: advapi32.QueryServiceConfig2A
+      - api: advapi32.QueryServiceConfig
+      - api: advapi32.QueryServiceConfig2

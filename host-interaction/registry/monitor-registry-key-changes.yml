@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: monitor registry key changes
+    namespace: host-interaction/registry
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 3583F7F97AB207BE7AB2EC0A507E2481:0x180004F04  # RegNotifyChangeKeyValue
+      - kernel32.dll_:0x7DD9613E  # NtNotifyChangeMultipleKeys
+  features:
+    - and:
+      - os: windows
+      - or:
+        - api: advapi32.RegNotifyChangeKeyValue
+        - api: NtNotifyChangeKey
+        - api: ZwNotifyChangeKey
+        - api: NtNotifyChangeMultipleKeys
+        - api: ZwNotifyChangeMultipleKeys

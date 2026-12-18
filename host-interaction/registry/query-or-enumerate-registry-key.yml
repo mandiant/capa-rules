@@ -14,6 +14,7 @@ rule:
     examples:
       - 493167E85E45363D09495D0841C30648:0x404930
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x402608
+      - 03B236B23B1EC37C663527C1F53AF3FE:0x18002F2E0  # RegQueryInfoKeyW
   features:
     - and:
       - optional:
@@ -21,7 +22,7 @@ rule:
       - or:
         - api: advapi32.RegEnumKey
         - api: advapi32.RegEnumKeyEx
-        - api: advapi32.RegQueryInfoKeyA
+        - api: advapi32.RegQueryInfoKey
         - api: ZwQueryKey
         - api: ZwEnumerateKey
         - api: NtQueryKey
