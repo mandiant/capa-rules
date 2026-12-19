@@ -1,0 +1,38 @@
+rule:
+  meta:
+    name: open POSIX shared memory object
+    namespace: host-interaction/memory
+    authors:
+      - wballenthin@hex-rays.com
+    description: open or create a named POSIX shared memory object and obtain a file descriptor
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - ea1d34b21b739a6bbf89b3f7e67978005cf7f3eda612cefc7eac1c8ead7c5545:0x2012632
+  features:
+    - and:
+      - api: shm_open
+      - optional:
+        # Should match
+        #   - /.tmp_%x
+        #   - /cache.1
+        # Should not match
+        #   - /
+        #   - /dev/shm/cache.1
+        #   - cache.1
+        - string: /^\/[^\/]+$/
+          description: shared memory object name or template
+      - optional:
+        - description: flags for opening the shared memory object
+        - and:
+          - os: linux
+          - or:
+            - arch: i386
+            - arch: amd64
+          - number: 0xC2 = O_CREAT | O_EXCL | O_RDWR
+      - optional:
+        - description: requested permissions when creating the object
+        - or:
+          - number: 0x180 = S_IRUSR | S_IWUSR
+          - number: 0x1C0 = S_IRWXU
