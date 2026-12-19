@@ -11,11 +11,19 @@ rule:
       - Process::Create Mutex [C0042]
     examples:
       - 7351f8a40c5450557b24622417fc478d:0x40858F
+      - ea1d34b21b739a6bbf89b3f7e67978005cf7f3eda612cefc7eac1c8ead7c5545:0x2017A20
   features:
     - and:
       - or:
         - os: linux
         - os: android
-      - api: fcntl
-      - number: 1 = F_WRLCK
-      - number: 6 = F_SETLK
+      - or:
+        - and:
+          - api: fcntl
+          - number: 1 = F_WRLCK
+          - number: 6 = F_SETLK
+        - and:
+          - api: flock
+          - or:
+            - number: 2 = LOCK_EX
+            - number: 6 = LOCK_EX | LOCK_NB

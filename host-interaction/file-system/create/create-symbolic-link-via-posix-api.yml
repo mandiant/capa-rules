@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: create symbolic link via POSIX API
+    namespace: host-interaction/file-system/create
+    authors:
+      - wballenthin@hex-rays.com
+    description: create a symbolic link that stores a target path
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - bf7a9c8bdfa6d47e01ad2b056264acc3fd90cf43fe0ed8deec93ab46b47d76cb:0x804BE6E
+  features:
+    - or:
+      - api: symlink
+      - and:
+        - api: symlinkat
+        - optional:
+          - number: 0xFFFFFF9C = AT_FDCWD
