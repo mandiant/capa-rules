@@ -46,9 +46,11 @@ rule:
         - or:
           - and:
             - arch: i386
-            - offset: 0x10 = PEB->ProcessParameters
             - offset: 0x40 = PEB->ProcessParameters->CommandLine
+            - optional:
+              - offset: 0x10 = PEB->ProcessParameters
           - and:
             - arch: amd64
-            - offset: 0x20 = PEB->ProcessParameters
             - offset: 0x70 = PEB->ProcessParameters->CommandLine
+            - optional:
+              - offset: 0x20 = PEB->ProcessParameters
