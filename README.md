@@ -64,7 +64,7 @@ rule:
               - number: 1 = HANDLE_FLAG_INHERIT
 ```
 
-capa interpets the content of these rules as it inspects executable files.
+capa interprets the content of these rules as it inspects executable files.
 If you follow the guidelines of this rule format, then you can teach capa to identify new capabilities.
 
 The [doc/format.md](./doc/format.md) file describes exactly how to construct rules.
@@ -75,7 +75,7 @@ Please refer to it as you create rules for capa.
 
 The organization of this repository mirrors the namespaces of the rules it contains. 
 capa uses namespaces to group like things together, especially when it renders its final report.
-Namespaces are hierarchical, so the children of a namespace encodes its specific techniques.
+Namespaces are hierarchical, so the children of a namespace encode its specific techniques.
 In a few words each, the top level namespaces are:
 
   - [anti-analysis](./anti-analysis/) - packing, obfuscation, anti-X, etc.
@@ -153,7 +153,7 @@ Capa will only attempt to match lib rules that are referenced by other rules,
 ### rule nursery
 The rule [nursery](https://github.com/mandiant/capa-rules/tree/master/nursery) is a staging ground for rules that are not quite polished. Nursery rule logic should still be solid, though metadata may be incomplete. For example, rules that miss a public example of the technique.
 
-The rule engine matches regularly on nursery rules. However, our rule linter only enumerates missing rule data, but will not fail the CI build, because its understood that the rule is incomplete.
+The rule engine matches regularly on nursery rules. However, our rule linter only enumerates missing rule data, but will not fail the CI build, because it's understood that the rule is incomplete.
 
 We encourage contributors to create rules in the nursery, and hope that the community will work to "graduate" the rule once things are acceptable.
 

@@ -28,7 +28,7 @@ Open an [issue](https://github.com/mandiant/capa-rules/issues) to share a rules 
 
 ### Code (rule contributions)
 
-Extend and enhance our rule set with a rule contributions based on your own ideas or the [rule-idea](https://github.com/mandiant/capa-rules/issues?q=is%3Aissue+is%3Aopen+label%3A%22rule+idea%22) issues.
+Extend and enhance our rule set with rule contributions based on your own ideas or the [rule-idea](https://github.com/mandiant/capa-rules/issues?q=is%3Aissue+is%3Aopen+label%3A%22rule+idea%22) issues.
 
 #### Before contributing code
 Before sending a pull request (PR):
