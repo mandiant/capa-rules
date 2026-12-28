@@ -15,6 +15,7 @@ rule:
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40433E
       - B5F85C26D7AA5A1FB4AF5821B6B5AB9B:0x40415E
       - 98c37c3c23bbfb362dac7754c6ba48e75cf24d73bc963a4cdfca557b9e016909:0x40294D
+      - 7204E3EFC2434012E13CA939DB0D0B02:0x412FB0  # RegSetValueExA
   features:
     - or:
       - and:
@@ -36,10 +37,44 @@ rule:
           - api: Microsoft.Win32.Registry::SetValue
       - and:
         - match: host-interaction/process/create
-        - string: "/add/i"
+        # The executable and its arguments may occur in separate strings.
         - or:
-          - string: "/reg(|.exe)/i"
-          - string: "/hklm/i"
-          - string: "/HKEY_LOCAL_MACHINE/i"
-          - string: "/hkcu/i"
-          - string: "/HKEY_CURRENT_USER/i"
+          - description: add subcommand
+          # Should match
+          #   - add "hklm\%s" /v "%s" /d "%s" /f
+          #   - reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
+          #   - reg.exe "add" HKCU\Software
+          # Should not match
+          #   - add_to_regedit
+          #   - Add/Remove Programs
+          #   - Address
+          - string: /^add(\s|$)/i
+          - string: /\sadd(\s|$)/i
+          - string: /"add\b/i
+        - or:
+          - or:
+            - description: Windows registry command-line utility
+            # Should match
+            #   - reg.exe
+            #   - reg add HKCU\Example
+            #   - cmd /c REG ADD %s
+            #   - "C:\Windows\System32\reg.exe" add %s
+            # Should not match
+            #   - regedit.exe
+            #   - Registry Editor
+            #   - reg.exe.bak add %s
+            #   - \WinNTSetup\RegTweak\NoSearch.reg
+            - string: /\breg\.exe(\s|"|$)/i
+            # A bare reg can start a command, but a .reg file is not the utility.
+            - string: /^reg(\s|$)/i
+            - string: /[^.]\breg(\s|"|$)/i
+          - or:
+            - description: registry hive targeted by the add subcommand
+            - string: /\bHKLM\b/i
+              description: settings for the local machine
+            - string: /\bHKEY_LOCAL_MACHINE\b/i
+              description: settings for the local machine
+            - string: /\bHKCU\b/i
+              description: settings for the current user
+            - string: /\bHKEY_CURRENT_USER\b/i
+              description: settings for the current user
