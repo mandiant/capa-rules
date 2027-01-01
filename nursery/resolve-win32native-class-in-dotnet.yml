@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: resolve Win32Native class in .NET
+    namespace: linking/runtime-linking
+    authors:
+      - "@mohammadhamza44566-svg"
+    description: resolve the internal Microsoft.Win32.Win32Native class via reflection to call native Windows APIs without declaring P/Invoke imports
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET API feature
+    att&ck:
+      - Execution::Native API [T1106]
+    references:
+      - https://github.com/mandiant/capa-rules/issues/876
+  features:
+    - and:
+      - format: dotnet
+      - or:
+        - api: System.Reflection.Assembly::GetType
+        - api: System.Type::GetType
+      - string: /^Microsoft\.Win32\.Win32Native\b/
