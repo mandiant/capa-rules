@@ -1,0 +1,24 @@
+rule:
+  meta:
+    name: connect via TLS using OpenSSL
+    namespace: communication/tcp/client
+    authors:
+      - "@mohammadhamza44566-svg"
+    scopes:
+      static: function
+      dynamic: span of calls
+    att&ck:
+      - Command and Control::Encrypted Channel::Asymmetric Cryptography [T1573.002]
+    references:
+      - https://github.com/mandiant/capa-rules/issues/880
+      - https://docs.openssl.org/3.0/man3/SSL_CTX_new/
+  features:
+    - and:
+      - api: SSL_CTX_new
+      - or:
+        - api: TLS_client_method
+        - api: SSLv23_client_method
+        - api: SSLv3_client_method
+        - api: TLSv1_client_method
+        - api: TLSv1_1_client_method
+        - api: TLSv1_2_client_method
