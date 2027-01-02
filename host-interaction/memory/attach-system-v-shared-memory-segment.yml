@@ -1,0 +1,19 @@
+rule:
+  meta:
+    name: attach System V shared memory segment
+    namespace: host-interaction/memory
+    authors:
+      - wballenthin@hex-rays.com
+    description: attach an existing System V shared memory segment to the calling process
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 2815c35a00c6abadc22aa61b888cb144bc51458d08196794f15d06851d185b1d:0x804D1C7
+  features:
+    - and:
+      - api: shmat
+      - optional:
+        - and:
+          - os: linux
+          - number: 0x1000 = SHM_RDONLY

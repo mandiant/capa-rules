@@ -1,0 +1,17 @@
+rule:
+  meta:
+    name: lock memory pages
+    namespace: host-interaction/memory
+    authors:
+      - wballenthin@hex-rays.com
+    description: request that a range of memory or all process mappings stay resident in RAM
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 8c6b66df4897d602db84d5e3914f084493e918651469183f363f20b6d9ed089a:0x2026B7B
+  features:
+    - or:
+      - api: mlock
+      - api: mlock2
+      - api: mlockall

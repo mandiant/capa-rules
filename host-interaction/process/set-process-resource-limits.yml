@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: set process resource limits
+    namespace: host-interaction/process
+    authors:
+      - wballenthin@hex-rays.com
+    description: request a change to the soft or hard limit for a process resource
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x42E59D
+  features:
+    - or:
+      - api: setrlimit
+      - api: setrlimit64

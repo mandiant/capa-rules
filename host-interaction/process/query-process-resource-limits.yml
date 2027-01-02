@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: query process resource limits
+    namespace: host-interaction/process
+    authors:
+      - wballenthin@hex-rays.com
+    description: read the soft and hard limits for a process resource
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 2bf18d0403677378adad9001b1243211:0x406050
+  features:
+    - or:
+      - api: getrlimit
+      - api: getrlimit64
