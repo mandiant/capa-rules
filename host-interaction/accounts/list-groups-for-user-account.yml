@@ -5,13 +5,16 @@ rule:
     namespace: host-interaction/accounts
     authors:
       - michael.hunhoff@mandiant.com
-    description: enumerates all the groups to which a user account belongs
+    description: list group memberships for a named user account
     scopes:
-      static: basic block
+      static: instruction
       dynamic: call
     att&ck:
       - Discovery::Account Discovery [T1087]
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x41BFF2
   features:
     - or:
       - api: netapi32.NetUserGetGroups
       - api: netapi32.NetUserGetLocalGroups
+      - api: getgrouplist

@@ -1,0 +1,26 @@
+rule:
+  meta:
+    name: get group database entry on Linux
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    description: look up a group by name or ID, or read the next group record from a database or stream
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x41C023
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - or:
+        - api: getgrgid
+        - api: getgrgid_r
+        - api: getgrnam
+        - api: getgrnam_r
+        - api: getgrent
+        - api: fgetgrent
+        - api: getgrent_r
+        - api: fgetgrent_r

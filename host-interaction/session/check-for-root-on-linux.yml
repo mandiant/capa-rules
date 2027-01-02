@@ -1,0 +1,34 @@
+rule:
+  meta:
+    name: check for root on Linux
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    description: >-
+      Identify a possible check for a real or effective user ID of zero.
+    scopes:
+      static: basic block
+      dynamic: unsupported  # requires instruction features
+    examples:
+      - 34dbc85ed0386e024c724c7969e8d0ff0ff0b1882508ea259c458d59657a1971:0x404CD6
+  features:
+    - and:
+      - or:
+        - os: linux
+        - os: android
+      - or:
+        - arch: i386
+        - arch: amd64
+      - or:
+        - api: getuid
+        - api: geteuid
+      # With another call in the block, the test may check its result instead.
+      - count(mnemonic(call)): 1
+      # test eax, eax sets the zero flag without an immediate zero.
+      - mnemonic: test
+      # Branch on the result or save it as a Boolean.
+      - or:
+        - mnemonic: jz
+        - mnemonic: jnz
+        - mnemonic: setz
+        - mnemonic: setnz

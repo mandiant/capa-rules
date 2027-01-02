@@ -5,18 +5,20 @@ rule:
     authors:
       - joakim@intezer.com
     scopes:
-      static: function
-      dynamic: span of calls
+      static: instruction
+      dynamic: call
     att&ck:
       - Discovery::System Owner/User Discovery [T1033]
     examples:
-      - 7351f8a40c5450557b24622417fc478d:0x405438
+      - 7351f8a40c5450557b24622417fc478d:0x4054AE
+      - 34dbc85ed0386e024c724c7969e8d0ff0ff0b1882508ea259c458d59657a1971:0x404CD6
   features:
     - and:
       - or:
         - os: linux
         - os: android
       - or:
+        - api: getuid
         - api: geteuid
         - api: getpwuid
         - api: getlogin

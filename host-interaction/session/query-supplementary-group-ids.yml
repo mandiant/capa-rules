@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: query supplementary group IDs
+    namespace: host-interaction/session
+    authors:
+      - wballenthin@hex-rays.com
+    description: query the number or list of supplementary group IDs for the calling process
+    scopes:
+      static: instruction
+      dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x44B928
+  features:
+    - api: getgroups
