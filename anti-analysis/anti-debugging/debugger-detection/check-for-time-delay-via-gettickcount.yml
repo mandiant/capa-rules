@@ -16,5 +16,7 @@ rule:
       - count(api(kernel32.GetTickCount)): 2 or more
       - basic block:
         - and:
+          - description: the tick count is subtracted and compared in the block that reads it
+          - api: kernel32.GetTickCount
           - mnemonic: sub
           - mnemonic: cmp
