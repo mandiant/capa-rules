@@ -1,0 +1,22 @@
+rule:
+  meta:
+    name: check for user activity via GetLastInputInfo
+    namespace: anti-analysis/anti-vm/vm-detection
+    authors:
+      - "@Alen112514"
+    description: compare the time of the last keyboard or mouse input with the current tick count. sandboxes often receive no user input, so a long idle time can indicate an automated environment.
+    scopes:
+      static: function
+      dynamic: span of calls
+    att&ck:
+      - Defense Evasion::Virtualization/Sandbox Evasion::User Activity Based Checks [T1497.002]
+    mbc:
+      - Anti-Behavioral Analysis::Virtual Machine Detection::Human User Check [B0009.012]
+    references:
+      - https://evasions.checkpoint.com/src/Evasions/techniques/human-like-behavior.html
+    examples:
+      - 5e17360d32e9b272bb7e1b97c8e4dca34622ec9ce08fd240fe2758cc3f67dc4a:0x1400016FB
+  features:
+    - and:
+      - api: user32.GetLastInputInfo
+      - api: kernel32.GetTickCount
