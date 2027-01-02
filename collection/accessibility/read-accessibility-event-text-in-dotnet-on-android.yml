@@ -1,0 +1,16 @@
+rule:
+  meta:
+    name: read accessibility event text in .NET on Android
+    namespace: collection/accessibility
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: instruction
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x6000034  # IL_0062
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - property/read: Android.Views.Accessibility.AccessibilityRecord::Text

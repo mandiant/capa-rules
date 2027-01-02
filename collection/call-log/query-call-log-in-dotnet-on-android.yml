@@ -1,0 +1,52 @@
+rule:
+  meta:
+    name: query call log in .NET on Android
+    namespace: collection/call-log
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: function
+      dynamic: unsupported  # requires .NET features
+    examples:
+      - 2C7D60F77812607DEC5085973FF76CEA:0x600003B
+  features:
+    - and:
+      - os: android
+      - format: dotnet
+      - property/read: Android.Provider.CallLog/Calls::ContentUri
+      - or:
+        - api: Android.Content.ContentResolver::Query
+        - and:
+          - api: Android.Content.CursorLoader::ctor
+          - api: Android.Content.AsyncTaskLoader::LoadInBackground
+      - optional:
+        - description: call log column in the query or cursor lookup
+        - or:
+          - string: "number"
+            description: phone number associated with the call
+          - string: "name"
+            description: cached name of the contact associated with the number
+          - string: "numbertype"
+            description: cached phone number type, such as home or mobile
+          - string: "numberlabel"
+            description: cached custom label for the phone number
+          - string: "normalized_number"
+            description: cached normalized number for the matching contact
+          - string: "lookup_uri"
+            description: cached URI for looking up the contact
+          - string: "countryiso"
+            description: country code where the user made or received the call
+          - string: "geocoded_location"
+            description: city, state or country associated with the phone number
+          - string: "date"
+            description: call timestamp in milliseconds since the Unix epoch
+          - string: "duration"
+            description: call duration in seconds
+          - string: "type"
+            description: call type, such as incoming, outgoing or missed
+      - optional:
+        - api: Android.Database.ICursor::GetColumnIndex
+        - api: Android.Database.ICursor::GetColumnIndexOrThrow
+        - api: Android.Database.ICursor::GetString
+        - api: Android.Database.ICursor::GetInt
+        - api: Android.Database.ICursor::GetLong
