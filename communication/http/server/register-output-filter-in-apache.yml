@@ -1,0 +1,115 @@
+rule:
+  meta:
+    name: register output filter in Apache
+    namespace: communication/http/server
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    references:
+      - https://httpd.apache.org/docs/2.4/filter.html
+      - https://github.com/apache/httpd/blob/647bc6a13a11ae7772391170fd176ad8b8846b87/server/core.c#L4068-L4082
+      - https://github.com/apache/httpd/blob/6f3a5d5ca5b6c0e925e0d5ed6171941508230844/include/util_filter.h#L158-L184
+    examples:
+      - 7b3cd8c1bd0249df458084f28d91648ad14e1baf455fdd53b174481d540070c6:0x44C179
+  features:
+    - and:
+      - or:
+        - api: ap_register_output_filter
+        - api: ap_register_output_filter_protocol
+      - optional:
+        - description: name of the filter (first argument)
+        - or:
+          - string: "CORE"
+            description: Apache core output filter that sends data to the client socket
+          - string: "CONTENT_LENGTH"
+            description: Apache core filter that computes the response body length
+          - string: "SUBREQ_CORE"
+            description: Apache core filter that removes the end-of-stream marker from a subrequest
+          - string: "OLD_WRITE"
+            description: Apache core filter that prepends data buffered by legacy write calls
+          - string: "CaseFilter"
+            description: example output filter that converts the response body to uppercase
+          - string: "BYTERANGE"
+            description: HTTP output filter that selects the requested byte ranges
+          - string: "CHUNK"
+            description: HTTP output filter that applies chunked transfer encoding
+          - string: "HTTP_HEADER"
+            description: HTTP output filter that writes the status line and response headers
+          - string: "HTTP_OUTERROR"
+            description: HTTP output filter that handles errors and drops data after connection end
+          - string: "FIXUP_HEADERS_OUT"
+            description: mod_headers filter that applies configured response header changes
+          - string: "FIXUP_HEADERS_ERR"
+            description: mod_headers filter that applies header changes to error responses
+          - string: "MOD_EXPIRES"
+            description: mod_expires filter that sets response expiration and cache lifetime
+          - string: "MOD_SESSION_OUT"
+            description: mod_session filter that saves session changes before sending the response
+          - string: "PROXY_SEND_DIR"
+            description: mod_proxy_ftp filter that formats FTP directory listings as HTML
+          - string: "BUFFER"
+            description: mod_buffer filter that collects response data into larger blocks
+          - string: "BUCKETEER"
+            description: test filter that splits output buffers at control characters
+          - string: "DATA"
+            description: mod_data filter that encodes the response as a data URL
+          - string: "DEFLATE"
+            description: mod_deflate output filter that compresses response bodies with gzip
+          - string: "INFLATE"
+            description: mod_deflate output filter that decompresses gzip-encoded responses
+          - string: "BROTLI_COMPRESS"
+            description: mod_brotli filter that compresses response bodies with Brotli
+          - string: "INCLUDES"
+            description: mod_include filter that processes server-side includes
+          - string: "SUBSTITUTE"
+            description: mod_substitute filter that replaces text in response bodies
+          - string: "XLATEOUT"
+            description: mod_charset_lite filter that converts the response body character set
+          - string: "proxy-html"
+            description: mod_proxy_html filter that rewrites links in proxied HTML
+          - string: "xml2enc"
+            description: mod_xml2enc filter that detects and converts markup character encodings
+          - string: "RATE_LIMIT"
+            description: mod_ratelimit filter that limits response bandwidth
+          - string: "CACHE"
+            description: mod_cache filter that selects where caching occurs in the output chain
+          - string: "CACHE_INVALIDATE"
+            description: mod_cache filter that invalidates cached responses after an update
+          - string: "CACHE_OUT"
+            description: mod_cache filter that serves a cached response
+          - string: "CACHE_OUT_SUBREQ"
+            description: mod_cache filter that serves a cached response to a subrequest
+          - string: "CACHE_REMOVE_URL"
+            description: mod_cache filter that removes stale entries for a URL
+          - string: "CACHE_SAVE"
+            description: mod_cache filter that stores a response for reuse
+          - string: "CACHE_SAVE_SUBREQ"
+            description: mod_cache filter that stores a subrequest response for reuse
+          - string: "LOGIO_TTFB_OUT"
+            description: mod_logio filter that records time to first byte
+          - string: "LOG_INPUT_OUTPUT"
+            description: Apache 2.2 mod_logio filter that flushes output at end of stream
+          - string: "DUMPIO_OUT"
+            description: mod_dumpio filter that writes outgoing data to the error log
+          - string: "reqtimeout"
+            description: mod_reqtimeout output filter that clears the read deadline at request end
+          - string: "SSL/TLS Filter"
+            description: mod_ssl output filter that encrypts outgoing data for TLS
+          - string: "SSL/TLS Coalescing Filter"
+            description: mod_ssl filter that combines small writes before TLS encryption
+          - string: "UPGRADE_FILTER"
+            description: SSL output filter that upgrades an HTTP connection to TLS
+          - string: "H2_C2_NET_OUT"
+            description: mod_http2 output filter that sends response data to an HTTP/2 stream
+          - string: "H2_C2_NET_CATCH_H1"
+            description: mod_http2 filter that parses HTTP/1 responses for an HTTP/2 stream
+          - string: "H2_C2_NOTES_OUT"
+            description: mod_http2 filter that carries error and server push settings into responses
+          - string: "H2_C2_RESPONSE_OUT"
+            description: mod_http2 filter that prepares response headers for an HTTP/2 stream
+          - string: "H2_C2_TRAILERS_OUT"
+            description: mod_http2 filter that emits trailing response headers
+          - string: "H2_C2_WS_OUT"
+            description: mod_http2 filter that adapts WebSocket upgrade responses for HTTP/2 CONNECT

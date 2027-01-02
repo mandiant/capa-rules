@@ -1,0 +1,53 @@
+rule:
+  meta:
+    name: register input filter in Apache
+    namespace: communication/http/server
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    references:
+      - https://httpd.apache.org/docs/2.4/filter.html
+      - https://github.com/apache/httpd/blob/647bc6a13a11ae7772391170fd176ad8b8846b87/server/core.c#L4068-L4082
+      - https://github.com/apache/httpd/blob/6f3a5d5ca5b6c0e925e0d5ed6171941508230844/include/util_filter.h#L158-L184
+    examples:
+      - 7b3cd8c1bd0249df458084f28d91648ad14e1baf455fdd53b174481d540070c6:0x44C179
+  features:
+    - and:
+      - api: ap_register_input_filter
+      - optional:
+        - description: name of the filter (first argument)
+        - or:
+          - string: "CaseFilterIn"
+            description: example input filter that converts the request body to uppercase
+          - string: "CORE_IN"
+            description: Apache core input filter that reads data from the client socket
+          - string: "DEFLATE"
+            description: mod_deflate input filter that decompresses gzip-encoded request bodies
+          - string: "HTTP_IN"
+            description: HTTP input filter that reads request bodies and decodes chunked data
+          - string: "KEEP_BODY"
+            description: mod_request filter that saves a copy of the request body
+          - string: "KEPT_BODY"
+            description: mod_request filter that replays a saved body for a subrequest
+          - string: "BUFFER"
+            description: mod_buffer filter that collects request data into larger blocks
+          - string: "XLATEIN"
+            description: mod_charset_lite filter that converts the request body character set
+          - string: "REMOTEIP_INPUT"
+            description: mod_remoteip filter that reads the client address from a PROXY header
+          - string: "reqtimeout"
+            description: mod_reqtimeout filter that enforces deadlines for reading client data
+          - string: "LOG_INPUT_OUTPUT"
+            description: mod_logio input filter that counts bytes received from the client
+          - string: "DUMPIO_IN"
+            description: mod_dumpio filter that writes incoming data to the error log
+          - string: "SSL/TLS Filter"
+            description: mod_ssl input filter that decrypts incoming TLS records
+          - string: "SSL/TLS Buffer"
+            description: mod_ssl input filter that replays a buffered request body
+          - string: "H2_C2_NET_IN"
+            description: mod_http2 input filter that reads data from an HTTP/2 stream
+          - string: "H2_C2_REQUEST_IN"
+            description: mod_http2 filter that adapts stream input for request processing
