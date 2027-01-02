@@ -1,0 +1,14 @@
+rule:
+  meta:
+    name: block system shutdown
+    namespace: host-interaction/os
+    authors:
+      - "@Alen112514"
+    scopes:
+      static: function
+      dynamic: call
+    references:
+      - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-shutdownblockreasoncreate
+  features:
+    - or:
+      - api: user32.ShutdownBlockReasonCreate
