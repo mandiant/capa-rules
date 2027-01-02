@@ -1,0 +1,26 @@
+rule:
+  meta:
+    name: enumerate smart card readers on Windows
+    namespace: host-interaction/hardware
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 5F66B82558CA92E54E77F216EF4C066C:0x4472EF
+  features:
+    - and:
+      - os: windows
+      - api: winscard.SCardListReaders
+      - optional:
+        - description: built-in reader group (second argument)
+        - or:
+          - string: "SCard$AllReaders"
+            description: all smart card readers on the system
+          - string: "SCard$DefaultReaders"
+            description: readers assigned to the terminal and available for general use
+          - string: "SCard$LocalReaders"
+            description: legacy local reader group reserved for enumeration
+          - string: "SCard$SystemReaders"
+            description: legacy system reader group reserved for enumeration
