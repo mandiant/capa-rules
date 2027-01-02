@@ -1,0 +1,29 @@
+rule:
+  meta:
+    name: create temporary file
+    namespace: host-interaction/file-system/create
+    authors:
+      - wballenthin@hex-rays.com
+    description: create a temporary file and obtain a file descriptor or stream
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x4263B0
+  features:
+    - or:
+      - and:
+        - or:
+          - api: mkstemp
+          - api: mkstemp64
+          - api: mkostemp
+          - api: mkostemp64
+          - api: mkstemps
+          - api: mkstemps64
+          - api: mkostemps
+          - api: mkostemps64
+        - optional:
+          - substring: "XXXXXX"
+            description: temporary file name template
+      - api: tmpfile
+      - api: tmpfile64

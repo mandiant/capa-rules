@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: create hard link via POSIX API
+    namespace: host-interaction/file-system/create
+    authors:
+      - wballenthin@hex-rays.com
+    description: create another directory entry for an existing file
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - bf7a9c8bdfa6d47e01ad2b056264acc3fd90cf43fe0ed8deec93ab46b47d76cb:0x804BC86
+  features:
+    - or:
+      - api: link
+      - and:
+        - api: linkat
+        - optional:
+          - number: 0xFFFFFF9C = AT_FDCWD
+        - optional:
+          - number: 0x400 = AT_SYMLINK_FOLLOW

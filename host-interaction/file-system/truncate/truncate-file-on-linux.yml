@@ -5,11 +5,17 @@ rule:
     authors:
       - mehunhoff@google.com
     scopes:
-      static: basic block
+      static: instruction
       dynamic: call
+    examples:
+      - 2ae805b68d7408cc40ad058bc0b8b2b5c29d77760084a5230448e47cec1c43f4:0x42CA7D
   features:
     - and:
       - or:
         - os: android
         - os: linux
-      - api: ftruncate
+      - or:
+        - api: truncate
+        - api: truncate64
+        - api: ftruncate
+        - api: ftruncate64

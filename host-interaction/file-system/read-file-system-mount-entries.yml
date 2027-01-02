@@ -1,0 +1,31 @@
+rule:
+  meta:
+    name: read file system mount entries
+    namespace: host-interaction/file-system
+    authors:
+      - wballenthin@hex-rays.com
+    description: open a mount table and read its file system entries
+    scopes:
+      static: function
+      dynamic: span of calls
+    examples:
+      - 294b8db1f2702b60fb2e42fdc50c2cee6a5046112da9a5703a548a4fa50477bc:0x404820
+  features:
+    - and:
+      - api: setmntent
+      - or:
+        - api: getmntent
+        - api: getmntent_r
+      - optional:
+        - description: mount table path
+        - or:
+          - string: "/etc/fstab"
+            description: configured file systems
+          - string: "/etc/mtab"
+            description: mounted file systems
+          - string: "/proc/mounts"
+            description: mounts visible to the calling process
+          - string: "/proc/self/mounts"
+            description: mounts visible to the calling process
+      - optional:
+        - api: endmntent
