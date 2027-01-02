@@ -1,0 +1,34 @@
+rule:
+  meta:
+    name: enumerate system certificate stores on Windows
+    namespace: host-interaction/certificate
+    authors:
+      - wballenthin@hex-rays.com
+    scopes:
+      static: basic block
+      dynamic: call
+    examples:
+      - 3BBDF04C25FCD9876733EAA9163B3ED64D81396E7414619758D9376EDF4C103E:0x100113C1
+  features:
+    - and:
+      - os: windows
+      - api: crypt32.CertEnumSystemStore
+      - optional:
+        - description: system store location name, which may be a default
+        - or:
+          - string: "CURRENT_USER"
+            description: stores for the current user
+          - string: "LOCAL_MACHINE"
+            description: stores for the local computer
+          - string: "CURRENT_SERVICE"
+            description: stores for the current service
+          - string: "SERVICES"
+            description: stores for Windows services
+          - string: "USERS"
+            description: stores for user accounts
+          - string: "CURRENT_USER_GROUP_POLICY"
+            description: stores set by Group Policy for the current user
+          - string: "LOCAL_MACHINE_GROUP_POLICY"
+            description: stores set by Group Policy for the local computer
+          - string: "LOCAL_MACHINE_ENTERPRISE"
+            description: enterprise stores for the local computer
