@@ -1,0 +1,21 @@
+rule:
+  meta:
+    name: find Explorer window
+    namespace: host-interaction/gui/window/find
+    authors:
+      - "@sanidhya-codes-he"
+    scopes:
+      static: basic block
+      dynamic: call
+    att&ck:
+      - Discovery::Application Window Discovery [T1010]
+    references:
+      - https://devblogs.microsoft.com/oldnewthing/20150619-00/?p=45341
+    examples:
+      - 7FBC17A09CF5320C515FC1C5BA42C8B3:0x4092A6
+  features:
+    - and:
+      - or:
+        - string: "CabinetWClass"
+        - string: "ExplorerWClass"
+      - match: find graphical window
